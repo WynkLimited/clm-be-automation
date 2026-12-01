@@ -37,8 +37,9 @@ public final class CreateAudiencePayloadFactory {
                 .build();
 
         return CreateAudienceRequest.builder()
-                .name("auto_audience_" + Instant.now().toEpochMilli())
-                .description("Created by automation")
+                .name("test_audience_" + Instant.now().toEpochMilli())
+//                .name("test2131231")
+                .description("Created for testing")
                 .tags(tags)
                 .partnerInfo(List.of(partnerPayload))
                 .build();
