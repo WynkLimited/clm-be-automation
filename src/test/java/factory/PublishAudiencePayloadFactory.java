@@ -6,11 +6,11 @@ import model.request.clm.AudienceListRequest;
 import model.request.clm.AudienceListSortBy;
 import model.request.clm.AudienceRule;
 import model.request.clm.AudienceRuleTableRow;
+import model.request.clm.CreateAudiencePartnerInfo;
 import model.response.clm.audience.AudienceDetails;
+import model.response.clm.partner.DeliveryMechanismConfig;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public final class PublishAudiencePayloadFactory {
@@ -95,12 +95,68 @@ public final class PublishAudiencePayloadFactory {
     }
 
     public static Map<String, String> publishQueryParams(String audienceId) {
+        return publishQueryParams(audienceId, "PRIVATE", "PERSISTENT", "PUBLISHED");
+    }
+
+    public static Map<String, String> publishQueryParams(String audienceId,
+                                                         String visibility,
+                                                         String scope,
+                                                         String status) {
         return Map.of(
                 "audienceId", audienceId,
-                "visibility", "PRIVATE",
-                "scope", "PERSISTENT",
-                "status", "PUBLISHED"
+                "visibility", visibility,
+                "scope", scope,
+                "status", status
         );
+    }
+
+    /**
+     * Builds publish payload from hardcoded negative-case details.
+     * Intentionally sets {@code rule} to null (publish without rule).
+     */
+    public static AudienceDetails buildPublishWithoutRule(Map<String, String> details) {
+        DeliveryMechanismConfig pull = new DeliveryMechanismConfig();
+        pull.setActive(Boolean.valueOf(details.get("pullStatus")));
+        pull.setRefreshCycle(null);
+
+        Map<String, DeliveryMechanismConfig> deliveryMechanism = new HashMap<>();
+        deliveryMechanism.put("PULL", pull);
+
+        CreateAudiencePartnerInfo partner = CreateAudiencePartnerInfo.builder()
+                .id(details.get("partnerId"))
+                .name(details.get("partnerName"))
+                .status(null)
+                .deliveryMechanism(deliveryMechanism)
+                .build();
+
+        String tagsRaw = details.get("tags");
+        List<String> tags;
+        if (tagsRaw == null || tagsRaw.isBlank() || "null".equalsIgnoreCase(tagsRaw.trim())) {
+            tags = Collections.emptyList();
+        } else {
+            tags = Arrays.stream(tagsRaw.split(","))
+                    .map(String::trim)
+                    .filter(tag -> !tag.isEmpty())
+                    .collect(Collectors.toList());
+        }
+
+        return AudienceDetails.builder()
+                .status(details.get("bodyStatus"))
+                .id(Objects.toString(details.get("id"), ""))
+                .name(details.get("name"))
+                .description(details.get("description"))
+                .tags(tags)
+                .partnerInfo(List.of(partner))
+                .scope(details.get("scope"))
+                .rule(null)
+                .sourcesName(null)
+                .attributesName(null)
+                .visibility(details.get("visibility"))
+                .createdBy(details.get("createdBy"))
+                .updatedBy(null)
+                .createdAt(details.get("createdAt"))
+                .updatedAt(details.get("updatedAt"))
+                .build();
     }
 
     public static Map<String, String> listQueryParams() {

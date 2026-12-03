@@ -27,6 +27,7 @@ import utilities.BaseAssertion;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static helpers.ApiHelper.parseResponse;
@@ -47,6 +48,7 @@ public class CreateAndPublishAudience extends BaseAssertion {
     private AudienceDetails draftAudience;
     private AudienceRule publishedRule;
     private List<AudienceRuleTableRow> publishedRuleRows;
+    private Response lastSaveResponse;
 
     /**
      * Required by Cucumber 7+: registers how a DataTable row Map becomes AudienceRuleTableRow.
@@ -194,6 +196,56 @@ public class CreateAndPublishAudience extends BaseAssertion {
                         || publishResponse.asString().contains(draftAudience.getName()),
                 "Publish response did not confirm audience publish. Body: " + publishResponse.asString()
         );
+    }
+
+    @When("Publish audience with wrong data with hardcoded details:")
+    public void publishAudienceWithoutRuleWithHardcodedDetails(DataTable detailsTable) {
+        List<Map<String, String>> rows = detailsTable.asMaps(String.class, String.class);
+        assertFalse(ObjectUtils.isEmpty(rows), "Hardcoded details DataTable is empty");
+        Map<String, String> details = rows.get(0);
+        AudienceDetails body = PublishAudiencePayloadFactory.buildPublishWithoutRule(details);
+        String requestBody = parseToJson(body);
+        Map<String, String> query = PublishAudiencePayloadFactory.publishQueryParams(
+                Objects.toString(details.get("audienceId"), ""),
+                details.get("visibility"),
+                details.get("scope"),
+                details.get("queryStatus")
+        );
+
+        Serenity.recordReportData().withTitle("Negative publish without rule - request").andContents(requestBody);
+        Serenity.recordReportData().withTitle("Negative publish without rule - query").andContents(query.toString());
+
+        // checkStatus=false so negative (4xx/5xx) responses are not auto-failed by ApiHelper
+        lastSaveResponse = audienceService.createAudience(requestBody, query, false);
+        Serenity.recordReportData().withTitle("Negative publish without rule - response")
+                .andContents("status=" + lastSaveResponse.getStatusCode()
+                        + "\nbody=" + lastSaveResponse.asString());
+    }
+
+    @Then("Audience save API should fail with errorCode {int} and errorMsg {string}")
+    public void audienceSaveApiShouldFailWithErrorCodeAndErrorMsg(Integer expectedErrorCode, String expectedErrorMsg) {
+        assertNotNull(lastSaveResponse, "No audience save response available. Run publish step first.");
+
+        int statusCode = lastSaveResponse.getStatusCode();
+        String responseBody = lastSaveResponse.asString();
+        List<Integer> successCodes = List.of(200, 201, 202, 204);
+
+        assertFalse(successCodes.contains(statusCode),
+                "Expected audience save to FAIL for negative case, but got success."
+                        + "\nStatus: " + statusCode
+                        + "\nBody: " + responseBody);
+
+        Integer actualErrorCode = lastSaveResponse.jsonPath().getInt("errorCode");
+        String actualErrorMsg = lastSaveResponse.jsonPath().getString("errorMsg");
+
+        assertEquals(actualErrorCode, expectedErrorCode, "errorCode mismatch");
+        assertEquals(actualErrorMsg, expectedErrorMsg, "errorMsg mismatch");
+
+        Serenity.recordReportData().withTitle("Negative publish verification")
+                .andContents("Save API failed as expected."
+                        + "\nHTTP status=" + statusCode
+                        + "\nerrorCode=" + actualErrorCode
+                        + "\nerrorMsg=" + actualErrorMsg);
     }
 
     @Then("Validate created audience is present in published audience list")
