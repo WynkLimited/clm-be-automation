@@ -198,7 +198,7 @@ public class CreateAndPublishAudience extends BaseAssertion {
         );
     }
 
-    @When("Publish audience with wrong data with hardcoded details:")
+    @When("Publish audience with wrong data with below details:")
     public void publishAudienceWithoutRuleWithHardcodedDetails(DataTable detailsTable) {
         List<Map<String, String>> rows = detailsTable.asMaps(String.class, String.class);
         assertFalse(ObjectUtils.isEmpty(rows), "Hardcoded details DataTable is empty");
@@ -218,6 +218,75 @@ public class CreateAndPublishAudience extends BaseAssertion {
         // checkStatus=false so negative (4xx/5xx) responses are not auto-failed by ApiHelper
         lastSaveResponse = audienceService.createAudience(requestBody, query, false);
         Serenity.recordReportData().withTitle("Negative publish without rule - response")
+                .andContents("status=" + lastSaveResponse.getStatusCode()
+                        + "\nbody=" + lastSaveResponse.asString());
+    }
+
+    @When("Publish audience without partnerinfo with below details:")
+    public void publishAudienceWithoutPartnerinfoWithBelowDetails(DataTable detailsTable) {
+        List<Map<String, String>> rows = detailsTable.asMaps(String.class, String.class);
+        assertFalse(ObjectUtils.isEmpty(rows), "Hardcoded details DataTable is empty");
+        Map<String, String> details = rows.get(0);
+        AudienceDetails body = PublishAudiencePayloadFactory.buildPublishWithoutPartneringo(details);
+        String requestBody = parseToJson(body);
+        Map<String, String> query = PublishAudiencePayloadFactory.publishQueryParams(
+                Objects.toString(details.get("audienceId"), ""),
+                details.get("visibility"),
+                details.get("scope"),
+                details.get("queryStatus")
+        );
+
+        Serenity.recordReportData().withTitle("Negative publish without partner info - request").andContents(requestBody);
+        Serenity.recordReportData().withTitle("Negative publish without partner info - query").andContents(query.toString());
+
+        // checkStatus=false so negative (4xx/5xx) responses are not auto-failed by ApiHelper
+        lastSaveResponse = audienceService.createAudience(requestBody, query, false);
+        Serenity.recordReportData().withTitle("Negative publish without rule - response")
+                .andContents("status=" + lastSaveResponse.getStatusCode()
+                        + "\nbody=" + lastSaveResponse.asString());
+    }
+
+    @When("Publish audience without Delivery mechanism with below details:")
+    public void publishAudienceWithoutDeliveryMechanismWithBelowDetails(DataTable detailsTable) {
+        List<Map<String, String>> rows = detailsTable.asMaps(String.class, String.class);
+        assertFalse(ObjectUtils.isEmpty(rows), "Hardcoded details DataTable is empty");
+        Map<String, String> details = rows.get(0);
+        AudienceDetails body = PublishAudiencePayloadFactory.buildPublishWithoutDeliveryMechanism(details);
+        String requestBody = parseToJson(body);
+        Map<String, String> query = PublishAudiencePayloadFactory.publishQueryParams(
+                Objects.toString(details.get("audienceId"), ""),
+                details.get("visibility"),
+                details.get("scope"),
+                details.get("queryStatus")
+        );
+
+        Serenity.recordReportData().withTitle("Negative publish without DeliveryMechanism in partner info - request").andContents(requestBody);
+        Serenity.recordReportData().withTitle("Negative publish without DeliveryMechanism in partner info - query").andContents(query.toString());
+
+        // checkStatus=false so negative (4xx/5xx) responses are not auto-failed by ApiHelper
+        lastSaveResponse = audienceService.createAudience(requestBody, query, false);
+        Serenity.recordReportData().withTitle("Negative publish without rule - response")
+                .andContents("status=" + lastSaveResponse.getStatusCode()
+                        + "\nbody=" + lastSaveResponse.asString());
+    }
+
+    @When("Publish audience with hardcoded data and rule:")
+    public void publishAudienceWithHardcodedDataAndRule(DataTable ruleTable) {
+        List<AudienceRuleTableRow> ruleRows = ruleTable.asList(AudienceRuleTableRow.class);
+        assertFalse(ObjectUtils.isEmpty(ruleRows), "Rule DataTable/Examples is empty");
+
+        AudienceRule rule = PublishAudiencePayloadFactory.buildAudienceRuleFromExamples(ruleRows);
+        AudienceDetails body = PublishAudiencePayloadFactory.buildHardcodedPublishWithRule(rule);
+        String requestBody = parseToJson(body);
+        Map<String, String> query = PublishAudiencePayloadFactory.publishQueryParams("VXRC");
+
+        Serenity.recordReportData().withTitle("Hardcoded publish with rule - request").andContents(requestBody);
+        Serenity.recordReportData().withTitle("Hardcoded publish with rule - query").andContents(query.toString());
+        Serenity.recordReportData().withTitle("Hardcoded publish with rule - rule").andContents(parseToJson(rule));
+
+        // checkStatus=false so negative (4xx/5xx) responses are not auto-failed by ApiHelper
+        lastSaveResponse = audienceService.createAudience(requestBody, query, false);
+        Serenity.recordReportData().withTitle("Hardcoded publish with rule - response")
                 .andContents("status=" + lastSaveResponse.getStatusCode()
                         + "\nbody=" + lastSaveResponse.asString());
     }
