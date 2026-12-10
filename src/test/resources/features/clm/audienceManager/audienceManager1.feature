@@ -18,7 +18,7 @@ Feature: CLM Audience Manager Create and Publish
     Then Validate created audience is present in published audience list
     Then Validate created audience details from fetch API
 
-  # Happu Flow using user attributes, audience list and user behaviour - fixing
+  # Happy Flow using user attributes, audience list and user behaviour
   @clm @regression
   Scenario: Create draft audience from partner and publish with rule using attributes, audience list and user behaviour
     When Fetch partner "CLM_PULL" from audience manager partner info API
@@ -34,7 +34,7 @@ Feature: CLM Audience Manager Create and Publish
 
 #    Verify edit rule functionality in audience scenario
   @clm @regression
-  Scenario: Create draft audience from partner and publish with rule using attributes
+  Scenario: Create draft audience from partner and publish with rule using attributes and verify edit functionality
     When Fetch partner "CLM_PULL" from audience manager partner info API
     When Fetch first 2 tags from audience tag catalog API
     When Create draft audience using selected partner and tags
@@ -70,7 +70,7 @@ Feature: CLM Audience Manager Create and Publish
 
 
   # Negative: publish with wrong rule via Examples
-  @clmtest @regression @negative
+  @clm @regression @negative
   Scenario Outline: Negative - Publish audience with hardcoded data and rule from Examples should fail
     When Publish audience with hardcoded data and rule:
       | combinator   | not   | groupType   | ruleType   | operator   | attributeName   | valueType   | value   |
@@ -82,7 +82,7 @@ Feature: CLM Audience Manager Create and Publish
       | AND        | false | RULE_GROUP | SINGLE_RULE | EQ       | s             | STRING    | 919818484290 | 4066      | One or more attribute is not present in the system |
 #      | AND        | false | RULE_GROUP | SINGLE_RULE | EQ       | s             | STRING    | 919 | TBD      | TBD |    # working now but should fail
 #      | AND        | false | RULE_GROUP | SINGLE_RULE | EQ       | s             | STRING    | kjwbjshb | TBD      | TBD |    # working now but should fail
-      | AND        | false | RULE_GROUP | SINGLE_RULE | EQ       |              | STRING    | 919818484290 | 4012      | Error in saving audience |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EQ       |               | STRING    | 919818484290 | 4012      | Error in saving audience                           |
 
     # Scenario for publishing audience without partner info
   @clm @regression @negative
@@ -91,6 +91,7 @@ Feature: CLM Audience Manager Create and Publish
       | audienceId   | visibility   | scope   | queryStatus   | bodyStatus   | id   | name   | description   | tags   | partnerId   | partnerName   | pullStatus   | createdBy   | createdAt   | updatedAt   |
       | <audienceId> | <visibility> | <scope> | <queryStatus> | <bodyStatus> | <id> | <name> | <description> | <tags> | <partnerId> | <partnerName> | <pullStatus> | <createdBy> | <createdAt> | <updatedAt> |
     Then Audience save API should fail with errorCode <errorCode> and errorMsg "<errorMsg>"
+
     Examples:
       | audienceId | visibility | scope      | queryStatus | bodyStatus | id   | name      | description | tags            | partnerId                | partnerName | pullStatus | createdBy             | createdAt                      | updatedAt                      | errorCode | errorMsg                |
       | VXRC       | PRIVATE    | PERSISTENT | PUBLISHED   | DRAFT      | VXRC | usit test | udit test   | 12th,2 wheelers | 6964d30a127d5effb761faf4 | CLM_PULL    | true       | udit.gupta@airtel.com | 2026-11-26T06:47:16.198875762Z | 2026-11-26T06:47:16.198875762Z | 4022      | Partner cannot be empty |
@@ -101,9 +102,23 @@ Feature: CLM Audience Manager Create and Publish
       | audienceId   | visibility   | scope   | queryStatus   | bodyStatus   | id   | name   | description   | tags   | partnerId   | partnerName   | pullStatus   | createdBy   | createdAt   | updatedAt   |
       | <audienceId> | <visibility> | <scope> | <queryStatus> | <bodyStatus> | <id> | <name> | <description> | <tags> | <partnerId> | <partnerName> | <pullStatus> | <createdBy> | <createdAt> | <updatedAt> |
     Then Audience save API should fail with errorCode <errorCode> and errorMsg "<errorMsg>"
+
     Examples:
-      | audienceId | visibility | scope      | queryStatus | bodyStatus | id   | name      | description | tags            | partnerId                | partnerName | pullStatus | createdBy             | createdAt                      | updatedAt                      | errorCode | errorMsg                |
+      | audienceId | visibility | scope      | queryStatus | bodyStatus | id   | name      | description | tags            | partnerId                | partnerName | pullStatus | createdBy             | createdAt                      | updatedAt                      | errorCode | errorMsg                                               |
       | VXRC       | PRIVATE    | PERSISTENT | PUBLISHED   | DRAFT      | VXRC | usit test | udit test   | 12th,2 wheelers | 6964d30a127d5effb761faf4 | CLM_PULL    | true       | udit.gupta@airtel.com | 2026-11-26T06:47:16.198875762Z | 2026-11-26T06:47:16.198875762Z | 4169      | Delivery Mechanism cannot be null in Audience Delivery |
 
-
-
+  # Happy: create draft then publish with nested RULE_GROUP
+  # group=root -> single rule under root; same group name -> nested RULE_GROUP under root
+  @clmtest @regression @nestedRule
+  Scenario: Create draft audience with nested rules
+    When Fetch partner "CLM_PULL" from audience manager partner info API
+    When Fetch first 2 tags from audience tag catalog API
+    When Create draft audience using selected partner and tags
+    When Publish draft audience with nested rule:
+      | group | combinator | not   | attributeName    | operator | valueType | value        |
+      | root  | OR         | false | DERIVED_AUDIENCE | EQ       | STRING    | VXS5         |
+      | g1    | AND        | false | si               | EQ       | STRING    | 919818484290 |
+      | g1    |            |       | city             | EQ       | STRING    | DELHI        |
+      | g2    | AND        | true  | city             | NEQ      | STRING    | UP           |
+    Then Validate created audience is present in published audience list
+    Then Validate created audience nested rule details from fetch API

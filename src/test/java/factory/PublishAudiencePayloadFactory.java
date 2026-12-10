@@ -9,6 +9,10 @@ import model.request.clm.AudienceRuleTableRow;
 import model.request.clm.CreateAudiencePartnerInfo;
 import model.response.clm.audience.AudienceDetails;
 import model.response.clm.partner.DeliveryMechanismConfig;
+import testdata.AudienceTestData;
+import testdata.AudienceTestData.AudienceScenarioData;
+import testdata.AudienceTestData.CommonAudienceData;
+import testdata.AudienceTestData.PartnerData;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -244,41 +248,156 @@ public final class PublishAudiencePayloadFactory {
     }
 
     /**
-     * Hardcoded save/publish body matching UI curl (everything except {@code rule}).
+     * Save/publish body from {@code audienceTestData.json} → publishWithRule.
      * Rule comes from Examples / DataTable.
      */
     public static AudienceDetails buildHardcodedPublishWithRule(AudienceRule rule) {
+        return buildAudienceFromTestData(AudienceTestData.publishWithRule(), rule);
+    }
+
+    /**
+     * Draft-save body from {@code audienceTestData.json} → nestedRuleDraft.
+     * Rule comes from DataTable.
+     */
+    public static AudienceDetails buildHardcodedDraftWithNestedRule(AudienceRule rule) {
+        return buildAudienceFromTestData(AudienceTestData.nestedRuleDraft(), rule);
+    }
+
+    private static AudienceDetails buildAudienceFromTestData(AudienceScenarioData scenario, AudienceRule rule) {
+        CommonAudienceData common = AudienceTestData.common();
+        PartnerData partnerData = AudienceTestData.partner();
+
         DeliveryMechanismConfig pull = new DeliveryMechanismConfig();
-        pull.setActive(true);
+        pull.setActive(partnerData.isPullActive());
         pull.setRefreshCycle(null);
 
         Map<String, DeliveryMechanismConfig> deliveryMechanism = new HashMap<>();
         deliveryMechanism.put("PULL", pull);
 
         CreateAudiencePartnerInfo partner = CreateAudiencePartnerInfo.builder()
-                .id("6964d30a127d5effb761faf4")
-                .name("CLM_PULL")
+                .id(partnerData.getId())
+                .name(partnerData.getName())
                 .status(null)
                 .deliveryMechanism(deliveryMechanism)
                 .build();
 
+        String createdAt = scenario.getCreatedAt() != null ? scenario.getCreatedAt() : common.getCreatedAt();
+        String updatedAt = scenario.getUpdatedAt() != null ? scenario.getUpdatedAt() : common.getUpdatedAt();
+
         return AudienceDetails.builder()
-                .status("DRAFT")
-                .id("VXRC")
-                .name("usit test")
-                .description("udit test")
-                .tags(List.of("12th", "2 wheelers"))
+                .status(common.getBodyStatus())
+                .id(scenario.getId())
+                .name(scenario.getName())
+                .description(scenario.getDescription())
+                .tags(common.getTags())
                 .partnerInfo(List.of(partner))
-                .scope("PERSISTENT")
+                .scope(common.getScope())
                 .rule(rule)
-                .sourcesName(null)
-                .attributesName(null)
-                .visibility("PRIVATE")
-                .createdBy("udit.gupta@airtel.com")
-                .updatedBy(null)
-                .createdAt("2026-11-26T06:47:16.198875762Z")
-                .updatedAt("2026-11-26T06:47:16.198875762Z")
+                .sourcesName(scenario.getSourcesName())
+                .attributesName(scenario.getAttributesName())
+                .visibility(common.getVisibility())
+                .createdBy(common.getCreatedBy())
+                .updatedBy(scenario.getUpdatedBy())
+                .createdAt(createdAt)
+                .updatedAt(updatedAt)
                 .build();
+    }
+
+    /**
+     * Builds nested rule from a simple DataTable.
+     * <ul>
+     *   <li>{@code group=root} → SINGLE_RULE directly under root RULE_GROUP</li>
+     *   <li>same non-root group name → nested RULE_GROUP under root</li>
+     *   <li>combinator/not for a group are taken from the first non-blank values in that group</li>
+     * </ul>
+     */
+    public static AudienceRule buildNestedRuleFromSimpleTable(List<Map<String, String>> rows) {
+        if (rows == null || rows.isEmpty()) {
+            throw new IllegalArgumentException("Nested rule DataTable cannot be empty");
+        }
+
+        LinkedHashMap<String, List<Map<String, String>>> rowsByGroup = new LinkedHashMap<>();
+        for (Map<String, String> row : rows) {
+            String group = blankToDefault(row.get("group"), "root");
+            rowsByGroup.computeIfAbsent(group, key -> new ArrayList<>()).add(row);
+        }
+
+        List<Map<String, String>> rootRows = rowsByGroup.remove("root");
+        if (rootRows == null || rootRows.isEmpty()) {
+            throw new IllegalArgumentException("Nested rule DataTable must have at least one row with group=root");
+        }
+
+        List<AudienceRule> rootChildren = new ArrayList<>();
+        for (Map<String, String> row : rootRows) {
+            rootChildren.add(singleRuleFromSimpleRow(row));
+        }
+
+        for (Map.Entry<String, List<Map<String, String>>> entry : rowsByGroup.entrySet()) {
+            List<Map<String, String>> groupRows = entry.getValue();
+            List<AudienceRule> nestedRules = groupRows.stream()
+                    .map(PublishAudiencePayloadFactory::singleRuleFromSimpleRow)
+                    .collect(Collectors.toList());
+
+            rootChildren.add(AudienceRule.builder()
+                    .type("RULE_GROUP")
+                    .combinator(firstNonBlank(groupRows, "combinator", "AND"))
+                    .not(parseBoolean(firstNonBlank(groupRows, "not", "false"), false))
+                    .rules(nestedRules)
+                    .build());
+        }
+
+        return AudienceRule.builder()
+                .type("RULE_GROUP")
+                .combinator(firstNonBlank(rootRows, "combinator", "OR"))
+                .not(parseBoolean(firstNonBlank(rootRows, "not", "false"), false))
+                .rules(rootChildren)
+                .build();
+    }
+
+    private static AudienceRule singleRuleFromSimpleRow(Map<String, String> row) {
+        return AudienceRule.builder()
+                .attributeName(row.get("attributeName"))
+                .type("SINGLE_RULE")
+                .operator(row.get("operator"))
+                .attributeValue(AttributeValue.builder()
+                        .type(blankToDefault(row.get("valueType"), "STRING"))
+                        .value(row.get("value"))
+                        .build())
+                .build();
+    }
+
+    private static String firstNonBlank(List<Map<String, String>> rows, String key, String defaultValue) {
+        for (Map<String, String> row : rows) {
+            String value = row.get(key);
+            if (value != null && !value.isBlank()) {
+                return value.trim();
+            }
+        }
+        return defaultValue;
+    }
+
+    /**
+     * Query params for publishWithRule scenario from test data file.
+     */
+    public static Map<String, String> publishWithRuleQueryParams() {
+        return queryParamsFromScenario(AudienceTestData.publishWithRule());
+    }
+
+    /**
+     * Query params for nestedRuleDraft scenario from test data file.
+     */
+    public static Map<String, String> nestedRuleDraftQueryParams() {
+        return queryParamsFromScenario(AudienceTestData.nestedRuleDraft());
+    }
+
+    private static Map<String, String> queryParamsFromScenario(AudienceScenarioData scenario) {
+        CommonAudienceData common = AudienceTestData.common();
+        return publishQueryParams(
+                scenario.getAudienceId(),
+                common.getVisibility(),
+                common.getScope(),
+                scenario.getQueryStatus()
+        );
     }
 
     /**

@@ -1,0 +1,38 @@
+{
+  "partner": {
+    "id": "6964d30a127d5effb761faf4",
+    "name": "CLM_PULL",
+    "pullActive": true
+  },
+  "common": {
+    "visibility": "PRIVATE",
+    "scope": "PERSISTENT",
+    "bodyStatus": "PUBLISHED",
+    "tags": ["12th", "2 wheelers"],
+    "createdBy": "udit.gupta@airtel.com",
+    "createdAt": "2026-11-26T06:47:16.198875762Z",
+    "updatedAt": "2026-11-26T06:47:16.198875762Z"
+  },
+  "publishWithRule": {
+    "audienceId": "VXRC",
+    "id": "VXRC",
+    "name": "usit test",
+    "description": "udit test",
+    "queryStatus": "PUBLISHED",
+    "updatedBy": null,
+    "sourcesName": null,
+    "attributesName": null
+  },
+  "nestedRuleDraft": {
+    "audienceId": "VXS6",
+    "id": "VXS6",
+    "name": "rvfscd",
+    "description": "sdc",
+    "queryStatus": "PUBLISHED",
+    "updatedBy": "udit.gupta@airtel.com",
+    "sourcesName": ["OPTIMUS"],
+    "attributesName": ["si"],
+    "createdAt": "2026-12-07T07:11:43.957Z",
+    "updatedAt": "2026-12-07T07:29:08.256203544Z"
+  }
+}

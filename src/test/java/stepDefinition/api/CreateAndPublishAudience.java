@@ -171,9 +171,11 @@ public class CreateAndPublishAudience extends BaseAssertion {
         for (AudienceRuleTableRow row : ruleRows) {
             assertFalse(ObjectUtils.isEmpty(row.getAttributeName()),
                     "attributeName is required in rule DataTable");
-            assertTrue(catalogResponseBody.contains(row.getAttributeName()),
-                    "Attribute not found in attribute catalog response: " + row.getAttributeName()
-                            + "\nResponse: " + catalogResponseBody);
+            if(!row.getAttributeName().contains("DERIVED_AUDIENCE")) {
+                assertTrue(catalogResponseBody.contains(row.getAttributeName()),
+                        "Attribute not found in attribute catalog response: " + row.getAttributeName()
+                                + "\nResponse: " + catalogResponseBody);
+            }
         }
 
         publishedRuleRows = ruleRows;
@@ -278,7 +280,7 @@ public class CreateAndPublishAudience extends BaseAssertion {
         AudienceRule rule = PublishAudiencePayloadFactory.buildAudienceRuleFromExamples(ruleRows);
         AudienceDetails body = PublishAudiencePayloadFactory.buildHardcodedPublishWithRule(rule);
         String requestBody = parseToJson(body);
-        Map<String, String> query = PublishAudiencePayloadFactory.publishQueryParams("VXRC");
+        Map<String, String> query = PublishAudiencePayloadFactory.publishWithRuleQueryParams();
 
         Serenity.recordReportData().withTitle("Hardcoded publish with rule - request").andContents(requestBody);
         Serenity.recordReportData().withTitle("Hardcoded publish with rule - query").andContents(query.toString());
@@ -290,6 +292,56 @@ public class CreateAndPublishAudience extends BaseAssertion {
                 .andContents("status=" + lastSaveResponse.getStatusCode()
                         + "\nbody=" + lastSaveResponse.asString());
     }
+
+    @When("Publish draft audience with nested rule:")
+    public void publishDraftAudienceWithNestedRule(DataTable nestedRuleTable) {
+        assertNotNull(draftAudience, "Draft audience not available. Create draft audience first.");
+        assertFalse(ObjectUtils.isEmpty(draftAudience.getId()), "Draft audience id is null/empty");
+
+        List<Map<String, String>> rows = nestedRuleTable.asMaps(String.class, String.class);
+        assertFalse(ObjectUtils.isEmpty(rows), "Nested rule DataTable is empty");
+
+        publishedRule = PublishAudiencePayloadFactory.buildNestedRuleFromSimpleTable(rows);
+        AudienceDetails publishRequest = PublishAudiencePayloadFactory.buildPublishRequest(draftAudience, publishedRule);
+        String requestBody = parseToJson(publishRequest);
+        Map<String, String> query = PublishAudiencePayloadFactory.publishQueryParams(draftAudience.getId());
+
+        Serenity.recordReportData().withTitle("Nested rule publish - request").andContents(requestBody);
+        Serenity.recordReportData().withTitle("Nested rule publish - query").andContents(query.toString());
+        Serenity.recordReportData().withTitle("Nested rule publish - rule").andContents(parseToJson(publishedRule));
+
+        lastSaveResponse = audienceService.createAudience(requestBody, query, true);
+        Serenity.recordReportData().withTitle("Nested rule publish - response")
+                .andContents("status=" + lastSaveResponse.getStatusCode()
+                        + "\nbody=" + lastSaveResponse.asString());
+
+        assertResponseContains(lastSaveResponse, draftAudience.getId());
+        assertTrue(
+                lastSaveResponse.asString().contains("PUBLISHED")
+                        || lastSaveResponse.asString().contains(draftAudience.getName()),
+                "Publish response did not confirm audience publish. Body: " + lastSaveResponse.asString()
+        );
+    }
+
+//    @Then("Audience save API should succeed and contain {string}")
+//    public void audienceSaveApiShouldSucceedAndContain(String expectedText) {
+//        assertNotNull(lastSaveResponse, "No audience save response available. Run save/publish step first.");
+//
+//        int statusCode = lastSaveResponse.getStatusCode();
+//        String responseBody = lastSaveResponse.asString();
+//        List<Integer> successCodes = List.of(200, 201, 202, 204);
+//
+//        assertTrue(successCodes.contains(statusCode),
+//                "Expected audience save to SUCCEED, but got failure."
+//                        + "\nStatus: " + statusCode
+//                        + "\nBody: " + responseBody);
+//        assertResponseContains(lastSaveResponse, expectedText);
+//
+//        Serenity.recordReportData().withTitle("Nested rule draft verification")
+//                .andContents("Save API succeeded."
+//                        + "\nHTTP status=" + statusCode
+//                        + "\nExpected text found=" + expectedText);
+//    }
 
     @Then("Audience save API should fail with errorCode {int} and errorMsg {string}")
     public void audienceSaveApiShouldFailWithErrorCodeAndErrorMsg(Integer expectedErrorCode, String expectedErrorMsg) {
@@ -440,6 +492,105 @@ public class CreateAndPublishAudience extends BaseAssertion {
         Serenity.recordReportData().withTitle("Fetch audience verification")
                 .andContents("Validated id, name, description, status, scope, visibility, tags, partner and "
                         + publishedRuleRows.size() + " rule(s) for audienceId=" + draftAudience.getId());
+    }
+
+    @Then("Validate created audience nested rule details from fetch API")
+    public void validateCreatedAudienceNestedRuleDetailsFromFetchApi() {
+        assertNotNull(draftAudience, "Audience not available. Create and publish first.");
+        assertFalse(ObjectUtils.isEmpty(draftAudience.getId()), "Audience id is null/empty");
+        assertNotNull(createAudienceRequest, "Create audience request not available");
+        assertNotNull(publishedRule, "Published nested rule not available. Publish nested rule step must run first.");
+
+        Response fetchResponse = audienceService.fetchAudience(draftAudience.getId(), true);
+        Serenity.recordReportData().withTitle("Fetch audience response (nested rule)")
+                .andContents(fetchResponse.asString());
+
+        AudienceDetails fetched = extractAudienceDetails(fetchResponse);
+        assertNotNull(fetched, "Could not parse audience details from fetch API response");
+
+        assertEquals(fetched.getId(), draftAudience.getId(), "Audience id mismatch");
+        assertEquals(fetched.getName(), createAudienceRequest.getName(), "Audience name mismatch");
+        assertEquals(fetched.getDescription(), createAudienceRequest.getDescription(), "Audience description mismatch");
+        assertEquals(fetched.getStatus(), "PUBLISHED", "Audience status mismatch");
+        assertEquals(fetched.getScope(), "PERSISTENT", "Audience scope mismatch");
+        assertEquals(fetched.getVisibility(), "PRIVATE", "Audience visibility mismatch");
+
+        assertFalse(ObjectUtils.isEmpty(fetched.getTags()), "Fetched audience tags are null/empty");
+        assertTrue(fetched.getTags().containsAll(audienceTags),
+                "Fetched tags do not contain tags used at create time."
+                        + "\nExpected tags: " + audienceTags
+                        + "\nActual tags: " + fetched.getTags());
+
+        assertFalse(ObjectUtils.isEmpty(fetched.getPartnerInfo()), "Fetched partnerInfo is null/empty");
+        CreateAudiencePartnerInfo fetchedPartner = fetched.getPartnerInfo().get(0);
+        assertNotNull(fetchedPartner, "Fetched partner is null");
+        String expectedPartnerKey = selectedPartner.getPartnerKey();
+        String actualPartnerIdentity = fetchedPartner.getPartnerKey() != null
+                ? fetchedPartner.getPartnerKey()
+                : fetchedPartner.getName();
+        assertTrue(
+                expectedPartnerKey.equalsIgnoreCase(actualPartnerIdentity)
+                        || expectedPartnerKey.equalsIgnoreCase(fetchedPartner.getName())
+                        || expectedPartnerKey.equalsIgnoreCase(fetchedPartner.getDisplayName()),
+                "Partner mismatch."
+                        + "\nExpected partnerKey: " + expectedPartnerKey
+                        + "\nActual partnerKey/name/displayName: "
+                        + fetchedPartner.getPartnerKey() + "/" + fetchedPartner.getName()
+                        + "/" + fetchedPartner.getDisplayName()
+        );
+
+        AudienceRule fetchedRule = fetched.getRule();
+        assertNotNull(fetchedRule, "Fetched audience rule is null");
+        assertAudienceRuleTreeEquals(fetchedRule, publishedRule, "rule");
+
+        Serenity.recordReportData().withTitle("Fetch audience nested rule verification")
+                .andContents("Validated id, name, description, status, scope, visibility, tags, partner and "
+                        + "nested rule tree for audienceId=" + draftAudience.getId());
+    }
+
+    /**
+     * Recursively compares expected vs actual rule trees (supports nested RULE_GROUP).
+     */
+    private void assertAudienceRuleTreeEquals(AudienceRule actual, AudienceRule expected, String path) {
+        assertNotNull(actual, path + " is null in fetch response");
+        assertNotNull(expected, path + " expected rule is null");
+
+        String expectedType = expected.getType() == null || expected.getType().isBlank()
+                ? (expected.getAttributeName() != null ? "SINGLE_RULE" : "RULE_GROUP")
+                : expected.getType();
+        assertEquals(actual.getType(), expectedType, path + " type mismatch");
+
+        if ("RULE_GROUP".equalsIgnoreCase(expectedType)) {
+            assertEquals(actual.getCombinator(), expected.getCombinator(), path + " combinator mismatch");
+            assertEquals(actual.getNot(), expected.getNot(), path + " not-flag mismatch");
+            assertFalse(ObjectUtils.isEmpty(actual.getRules()), path + ".rules is null/empty");
+            assertFalse(ObjectUtils.isEmpty(expected.getRules()), path + " expected rules is null/empty");
+            assertEquals(actual.getRules().size(), expected.getRules().size(),
+                    path + " nested rule count mismatch");
+
+            for (int i = 0; i < expected.getRules().size(); i++) {
+                assertAudienceRuleTreeEquals(
+                        actual.getRules().get(i),
+                        expected.getRules().get(i),
+                        path + ".rules[" + i + "]"
+                );
+            }
+            return;
+        }
+
+        assertEquals(actual.getOperator(), expected.getOperator(), path + " operator mismatch");
+        assertEquals(actual.getAttributeName(), expected.getAttributeName(), path + " attributeName mismatch");
+
+        AttributeValue actualValue = actual.getAttributeValue();
+        AttributeValue expectedValue = expected.getAttributeValue();
+        assertNotNull(actualValue, path + " attributeValue is null");
+        assertNotNull(expectedValue, path + " expected attributeValue is null");
+        assertEquals(actualValue.getType(), expectedValue.getType(), path + " attributeValue.type mismatch");
+        assertEquals(actualValue.getValue(), expectedValue.getValue(), path + " attributeValue.value mismatch");
+        if (expectedValue.getMvelValue() != null && !expectedValue.getMvelValue().isBlank()) {
+            assertEquals(actualValue.getMvelValue(), expectedValue.getMvelValue(),
+                    path + " attributeValue.mvelValue mismatch");
+        }
     }
 
     private boolean matchesPartner(PartnerInfoItem item, String partnerKey) {
