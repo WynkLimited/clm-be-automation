@@ -216,4 +216,10 @@ private RequestSpecification prepareRequestParams(Map<String, String> queryParam
         String endpointPath = baseUrl + endPoint;
         return fetchApiResponse(endpointPath, RequestType.PATCH.name(), body, param, headers, contentType, checkStatus, null);
     }
+
+    protected Response post(String baseUrl, Map<String, String> param, List<Header> headers,
+                            String body, ContentType contentType, String endPoint, boolean checkStatus) {
+        String endpointPath = baseUrl + endPoint;
+        return fetchApiResponse(endpointPath, RequestType.POST.name(), body, param, headers, contentType, checkStatus, null);
+    }
 }

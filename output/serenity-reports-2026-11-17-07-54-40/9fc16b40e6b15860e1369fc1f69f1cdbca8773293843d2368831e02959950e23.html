@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <title>Create audience with CLM_PULL partner from partner info</title>
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- JQuery-UI -->
+<link type="text/css" href="jquery-ui-1.14.1/jquery-ui.css" rel="Stylesheet" />
+<script type="text/javascript" src="jquery-ui-1.14.1/jquery-ui.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<!-- ImgPreview -->
+<script src="scripts/imgpreview.full.jquery.js" type="text/javascript"></script>
+</head>
+
+<body class="results-page">
+
+
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity Cucumber Automation</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+        <span class="breadcrumbs">
+            <a href="index.html" class="breadcrumbs">Home</a>
+
+ <!-- inflection.of(breadcrumb.displayName).asATitle()-->
+            > <a href="87806b2d5fca0a73c782f498e9f3b5170776ba8babfbeab597b269845466d101.html">
+            Clm
+        </a>
+ <!-- inflection.of(breadcrumb.displayName).asATitle()-->
+            > <a href="cf94df2b307473ed891059a3b0ae722a53ecc1337df5912bb87710ac981d97b4.html">
+            Audience manager
+        </a>
+ <!-- inflection.of(breadcrumb.displayName).asATitle()-->
+            > <a href="74414eee183f00b53ae4355e2895db8cc2b927a16490d43e9ae2cd56f6d56e63.html">
+            CLM Audience Manager Info API
+        </a>
+        >
+            Create audience with CLM PULL partner from partner info
+        </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="dafb266f68444cb7f2451c923d70c1428ac45470c361842b818e6daa9bcd4fa8.html"><i class="bi bi-chat-text"></i> Themes</a>
+        </li>
+        <li >
+            <a href="7ea0a5e2d679b9deeda9910ae4a9bcd3a281e0d908303a9e16e486103e98880c.html"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 17-11-2026 13:24</span>
+    <br style="clear:left"/>
+</div>
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                                <div>
+                                    <h3 class="discreet-story-header">
+                                        <i class="fs-2 bi bi-chat-left-quote title-icon"></i>
+                                        <span class="story-header-title">CLM Audience Manager Info API </span>
+                                    </h3>
+
+                                </div>
+
+                        </td>
+                        <td valign="top">
+                            <p class="tag">
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="c56f8622c0c827adcf335a09156522b922fedfb90d9f0568071e59f14c52abea.html">Clm
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="6c5512236937b92cd7a296b24edb966c2bd94be46b8910f8b129a42d6150eb25.html">1 To 10 Seconds
+                                              (Duration)
+                                        </a>
+                                </span>
+                                    
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">
+                                    Create audience with CLM_PULL partner from partner info
+                                        <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+
+
+</div>
+</div>
+
+<div class="clr"></div>
+
+
+<div id="beforetable"></div>
+
+
+<div id="tablecontents">
+    <div>
+        <table class="step-table">
+            <tr class="step-titles">
+                <th width="65">
+                </th>
+                <th class="step-description-column greentext">
+                    Steps
+                </th>
+
+                <th width="130" class="greentext">Outcome</th>
+                <th width="100" class="greentext"><i title="Duration" class="bi bi-stopwatch"></i></th>
+            </tr>
+            <tr class="step-table-separator">
+                <td colspan="5"></td>
+            </tr>
+
+                <tr class="test-SUCCESS">
+
+                    <td width="50" class="step-icon">
+                        <a name="0"></a>
+                            <span style="margin-left: 20px;"
+                                  class="top-level-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="top-level-step">
+                                                Given Generate JWT auth token for CLM APIs
+                                        </span>
+                            <span class="evidence">
+                                        <span class="piece-of-evidence">
+
+    <script>
+        function copyContent(id) {
+            console.log("copy content of " + id)
+            const content = document.getElementById(id).innerText
+            navigator.clipboard.writeText(content);
+        }
+    </script>
+
+                <a name="report-data-3a85bc69-99f3-4e25-ae36-1fccfc3eabcd"></a>
+                <span>
+                    <button type="button" class="btn btn-success btn-sm" data-toggle="collapse"
+                            data-target="#reportData-EVIDENCE-1-0">
+                        JWT auth token generated
+                    </button>
+                </span>
+                <div class="rest-query-details">
+                    <div class="collapse multi-collapse" id="reportData-EVIDENCE-1-0" tabindex="-1" role="dialog"
+                         aria-labelledby="restModalLabel" aria-hidden="true">
+                        <div class="card">
+                            <h4 class="card-header" id="restModalLabel">
+                                JWT auth token generated
+                            <a role="button" class="btn btn-xs copy-button" onclick="copyContent('reportDataContent-EVIDENCE-1-0')">
+                                <i class="bi bi-clipboard"></i>&nbsp;Copy
+                            </a>
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <pre id="reportDataContent-EVIDENCE-1-0">Token created successfully for CLM API calls</pre>
+                        </div>
+                    </div>
+                </div>
+                                            </span>
+                                </span>
+                        </div>
+                    </td>
+
+                    <td width="130"><span class="top-level-step">SUCCESS</span></td>
+                    <td width="100"><span class="top-level-step">248ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="50" class="step-icon">
+                        <a name="1"></a>
+                            <span style="margin-left: 20px;"
+                                  class="top-level-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="top-level-step">
+                                                When Hit audience manager info API and validate response has partners
+                                        </span>
+                            <span class="evidence">
+                                        <span class="piece-of-evidence">
+
+    <script>
+        function copyContent(id) {
+            console.log("copy content of " + id)
+            const content = document.getElementById(id).innerText
+            navigator.clipboard.writeText(content);
+        }
+    </script>
+
+                <a name="report-data-9d445a17-66c6-450f-8225-3b2629edfbee"></a>
+                <span>
+                    <button type="button" class="btn btn-success btn-sm" data-toggle="collapse"
+                            data-target="#reportData-EVIDENCE-2-0">
+                        Partner info response
+                    </button>
+                </span>
+                <div class="rest-query-details">
+                    <div class="collapse multi-collapse" id="reportData-EVIDENCE-2-0" tabindex="-1" role="dialog"
+                         aria-labelledby="restModalLabel" aria-hidden="true">
+                        <div class="card">
+                            <h4 class="card-header" id="restModalLabel">
+                                Partner info response
+                            <a role="button" class="btn btn-xs copy-button" onclick="copyContent('reportDataContent-EVIDENCE-2-0')">
+                                <i class="bi bi-clipboard"></i>&nbsp;Copy
+                            </a>
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <pre id="reportDataContent-EVIDENCE-2-0">{&quot;data&quot;:{&quot;id&quot;:&quot;6a156fa436185f04ca97f75a&quot;,&quot;partnerInfo&quot;:[{&quot;id&quot;:&quot;68ee1b14b51eda1d00bb2398&quot;,&quot;partnerKey&quot;:&quot;CLM_PULL&quot;,&quot;displayName&quot;:&quot;CLM_PULL&quot;,&quot;deliveryMechanism&quot;:{&quot;PULL&quot;:{&quot;active&quot;:true}}},{&quot;id&quot;:&quot;695cf2b327e7fa9b82350eca&quot;,&quot;partnerKey&quot;:&quot;CLM_PUSH&quot;,&quot;displayName&quot;:&quot;CLM_PUSH&quot;,&quot;deliveryMechanism&quot;:{&quot;PUSH&quot;:{&quot;active&quot;:true},&quot;PULL&quot;:{&quot;active&quot;:true}}},{&quot;id&quot;:&quot;6a84006ae368c0411723ae6e&quot;,&quot;partnerKey&quot;:&quot;PERSUASION&quot;,&quot;displayName&quot;:&quot;PERSUASION&quot;,&quot;deliveryMechanism&quot;:{&quot;PUSH&quot;:{&quot;active&quot;:true},&quot;PULL&quot;:{&quot;active&quot;:true}}},{&quot;id&quot;:&quot;6a84006ae368c0411723be6e&quot;,&quot;partnerKey&quot;:&quot;PAGESPACE&quot;,&quot;displayName&quot;:&quot;PAGESPACE&quot;,&quot;deliveryMechanism&quot;:{&quot;PULL&quot;:{&quot;active&quot;:true}}},{&quot;id&quot;:&quot;6ac5e7427ed1356de958dbe9&quot;,&quot;partnerKey&quot;:&quot;SAFO&quot;,&quot;displayName&quot;:&quot;SAFO&quot;,&quot;deliveryMechanism&quot;:{&quot;PULL&quot;:{&quot;active&quot;:true}}},{&quot;id&quot;:&quot;6ac5e7427ed1356de958dbe9&quot;,&quot;partnerKey&quot;:&quot;POQ&quot;,&quot;displayName&quot;:&quot;POQ&quot;,&quot;deliveryMechanism&quot;:{&quot;PULL&quot;:{&quot;active&quot;:true}}}]}}</pre>
+                        </div>
+                    </div>
+                </div>
+                                            </span>
+                                </span>
+                        </div>
+                    </td>
+
+                    <td width="130"><span class="top-level-step">SUCCESS</span></td>
+                    <td width="100"><span class="top-level-step">919ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="50" class="step-icon">
+                        <a name="2"></a>
+                            <span style="margin-left: 20px;"
+                                  class="top-level-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="top-level-step">
+                                                When Hit tag catalog API and fetch audience tags
+                                        </span>
+                            <span class="evidence">
+                                        <span class="piece-of-evidence">
+
+    <script>
+        function copyContent(id) {
+            console.log("copy content of " + id)
+            const content = document.getElementById(id).innerText
+            navigator.clipboard.writeText(content);
+        }
+    </script>
+
+                <a name="report-data-d4e8e742-f482-4996-9197-7a50a53016d5"></a>
+                <span>
+                    <button type="button" class="btn btn-success btn-sm" data-toggle="collapse"
+                            data-target="#reportData-EVIDENCE-3-0">
+                        Tag catalog response
+                    </button>
+                </span>
+                <div class="rest-query-details">
+                    <div class="collapse multi-collapse" id="reportData-EVIDENCE-3-0" tabindex="-1" role="dialog"
+                         aria-labelledby="restModalLabel" aria-hidden="true">
+                        <div class="card">
+                            <h4 class="card-header" id="restModalLabel">
+                                Tag catalog response
+                            <a role="button" class="btn btn-xs copy-button" onclick="copyContent('reportDataContent-EVIDENCE-3-0')">
+                                <i class="bi bi-clipboard"></i>&nbsp;Copy
+                            </a>
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <pre id="reportDataContent-EVIDENCE-3-0">{&quot;data&quot;:{&quot;tags&quot;:[{&quot;key&quot;:&quot;verification&quot;,&quot;displayName&quot;:&quot;verification&quot;},{&quot;key&quot;:&quot;device&quot;,&quot;displayName&quot;:&quot;device&quot;},{&quot;key&quot;:&quot;email&quot;,&quot;displayName&quot;:&quot;email&quot;},{&quot;key&quot;:&quot;mobile&quot;,&quot;displayName&quot;:&quot;mobile&quot;},{&quot;key&quot;:&quot;car appliances&quot;,&quot;displayName&quot;:&quot;car appliances&quot;},{&quot;key&quot;:&quot;services&quot;,&quot;displayName&quot;:&quot;services&quot;},{&quot;key&quot;:&quot;ancillary&quot;,&quot;displayName&quot;:&quot;ancillary&quot;},{&quot;key&quot;:&quot;business&quot;,&quot;displayName&quot;:&quot;business&quot;},{&quot;key&quot;:&quot;apparel&quot;,&quot;displayName&quot;:&quot;apparel&quot;},{&quot;key&quot;:&quot;Education&quot;,&quot;displayName&quot;:&quot;Education&quot;},{&quot;key&quot;:&quot;personal loan&quot;,&quot;displayName&quot;:&quot;personal loan&quot;},{&quot;key&quot;:&quot;Digital banking&quot;,&quot;displayName&quot;:&quot;Digital banking&quot;},{&quot;key&quot;:&quot;Rental&quot;,&quot;displayName&quot;:&quot;Rental&quot;},{&quot;key&quot;:&quot;currency&quot;,&quot;displayName&quot;:&quot;currency&quot;},{&quot;key&quot;:&quot;Employed&quot;,&quot;displayName&quot;:&quot;Employed&quot;},{&quot;key&quot;:&quot;viral&quot;,&quot;displayName&quot;:&quot;viral&quot;},{&quot;key&quot;:&quot;Bank&quot;,&quot;displayName&quot;:&quot;Bank&quot;},{&quot;key&quot;:&quot;metro&quot;,&quot;displayName&quot;:&quot;metro&quot;},{&quot;key&quot;:&quot;ecommerce&quot;,&quot;displayName&quot;:&quot;ecommerce&quot;},{&quot;key&quot;:&quot;life&quot;,&quot;displayName&quot;:&quot;life&quot;},{&quot;key&quot;:&quot;Job portals&quot;,&quot;displayName&quot;:&quot;Job portals&quot;},{&quot;key&quot;:&quot;emi&quot;,&quot;displayName&quot;:&quot;emi&quot;},{&quot;key&quot;:&quot;films&quot;,&quot;displayName&quot;:&quot;films&quot;},{&quot;key&quot;:&quot;Child&quot;,&quot;displayName&quot;:&quot;Child&quot;},{&quot;key&quot;:&quot;online pharmacy&quot;,&quot;displayName&quot;:&quot;online pharmacy&quot;},{&quot;key&quot;:&quot;Edtech&quot;,&quot;displayName&quot;:&quot;Edtech&quot;},{&quot;key&quot;:&quot;Media&quot;,&quot;displayName&quot;:&quot;Media&quot;},{&quot;key&quot;:&quot;Taxes&quot;,&quot;displayName&quot;:&quot;Taxes&quot;},{&quot;key&quot;:&quot;household services&quot;,&quot;displayName&quot;:&quot;household services&quot;},{&quot;key&quot;:&quot;exams&quot;,&quot;displayName&quot;:&quot;exams&quot;},{&quot;key&quot;:&quot;rank&quot;,&quot;displayName&quot;:&quot;rank&quot;},{&quot;key&quot;:&quot;Debit&quot;,&quot;displayName&quot;:&quot;Debit&quot;},{&quot;key&quot;:&quot;discounts&quot;,&quot;displayName&quot;:&quot;discounts&quot;},{&quot;key&quot;:&quot;utilities&quot;,&quot;displayName&quot;:&quot;utilities&quot;},{&quot;key&quot;:&quot;electricity&quot;,&quot;displayName&quot;:&quot;electricity&quot;},{&quot;key&quot;:&quot;fridge&quot;,&quot;displayName&quot;:&quot;fridge&quot;},{&quot;key&quot;:&quot;team&quot;,&quot;displayName&quot;:&quot;team&quot;},{&quot;key&quot;:&quot;k12&quot;,&quot;displayName&quot;:&quot;k12&quot;},{&quot;key&quot;:&quot;RD&quot;,&quot;displayName&quot;:&quot;RD&quot;},{&quot;key&quot;:&quot;Finance&quot;,&quot;displayName&quot;:&quot;Finance&quot;},{&quot;key&quot;:&quot;education&quot;,&quot;displayName&quot;:&quot;education&quot;},{&quot;key&quot;:&quot;pictures&quot;,&quot;displayName&quot;:&quot;pictures&quot;},{&quot;key&quot;:&quot;bride&quot;,&quot;displayName&quot;:&quot;bride&quot;},{&quot;key&quot;:&quot;lab tests&quot;,&quot;displayName&quot;:&quot;lab tests&quot;},{&quot;key&quot;:&quot;Online accounts&quot;,&quot;displayName&quot;:&quot;Online accounts&quot;},{&quot;key&quot;:&quot;Growth&quot;,&quot;displayName&quot;:&quot;Growth&quot;},{&quot;key&quot;:&quot;Medicines&quot;,&quot;displayName&quot;:&quot;Medicines&quot;},{&quot;key&quot;:&quot;Pension&quot;,&quot;displayName&quot;:&quot;Pension&quot;},{&quot;key&quot;:&quot;land&quot;,&quot;displayName&quot;:&quot;land&quot;},{&quot;key&quot;:&quot;Betting&quot;,&quot;displayName&quot;:&quot;Betting&quot;},{&quot;key&quot;:&quot;Fixed income&quot;,&quot;displayName&quot;:&quot;Fixed income&quot;},{&quot;key&quot;:&quot;car servicing&quot;,&quot;displayName&quot;:&quot;car servicing&quot;},{&quot;key&quot;:&quot;Investing&quot;,&quot;displayName&quot;:&quot;Investing&quot;},{&quot;key&quot;:&quot;Sale&quot;,&quot;displayName&quot;:&quot;Sale&quot;},{&quot;key&quot;:&quot;white goods&quot;,&quot;displayName&quot;:&quot;white goods&quot;},{&quot;key&quot;:&quot;Fitness&quot;,&quot;displayName&quot;:&quot;Fitness&quot;},{&quot;key&quot;:&quot;term&quot;,&quot;displayName&quot;:&quot;term&quot;},{&quot;key&quot;:&quot;Household&quot;,&quot;displayName&quot;:&quot;Household&quot;},{&quot;key&quot;:&quot;labs&quot;,&quot;displayName&quot;:&quot;labs&quot;},{&quot;key&quot;:&quot;hospitals&quot;,&quot;displayName&quot;:&quot;hospitals&quot;},{&quot;key&quot;:&quot;Mutual funds&quot;,&quot;displayName&quot;:&quot;Mutual funds&quot;},{&quot;key&quot;:&quot;interview&quot;,&quot;displayName&quot;:&quot;interview&quot;},{&quot;key&quot;:&quot;web series&quot;,&quot;displayName&quot;:&quot;web series&quot;},{&quot;key&quot;:&quot;Property&quot;,&quot;displayName&quot;:&quot;Property&quot;},{&quot;key&quot;:&quot;orders&quot;,&quot;displayName&quot;:&quot;orders&quot;},{&quot;key&quot;:&quot;reels&quot;,&quot;displayName&quot;:&quot;reels&quot;},{&quot;key&quot;:&quot;trends&quot;,&quot;displayName&quot;:&quot;trends&quot;},{&quot;key&quot;:&quot;cosmetics&quot;,&quot;displayName&quot;:&quot;cosmetics&quot;},{&quot;key&quot;:&quot;Savings&quot;,&quot;displayName&quot;:&quot;Savings&quot;},{&quot;key&quot;:&quot;Account&quot;,&quot;displayName&quot;:&quot;Account&quot;},{&quot;key&quot;:&quot;Public Sector bank&quot;,&quot;displayName&quot;:&quot;Public Sector bank&quot;},{&quot;key&quot;:&quot;Neo banks&quot;,&quot;displayName&quot;:&quot;Neo banks&quot;},{&quot;key&quot;:&quot;colleges&quot;,&quot;displayName&quot;:&quot;colleges&quot;},{&quot;key&quot;:&quot;Competition&quot;,&quot;displayName&quot;:&quot;Competition&quot;},{&quot;key&quot;:&quot;virtual&quot;,&quot;displayName&quot;:&quot;virtual&quot;},{&quot;key&quot;:&quot;payment&quot;,&quot;displayName&quot;:&quot;payment&quot;},{&quot;key&quot;:&quot;healthcare&quot;,&quot;displayName&quot;:&quot;healthcare&quot;},{&quot;key&quot;:&quot;home loan&quot;,&quot;displayName&quot;:&quot;home loan&quot;},{&quot;key&quot;:&quot;Education loan&quot;,&quot;displayName&quot;:&quot;Education loan&quot;},{&quot;key&quot;:&quot;Movies&quot;,&quot;displayName&quot;:&quot;Movies&quot;},{&quot;key&quot;:&quot;babies&quot;,&quot;displayName&quot;:&quot;babies&quot;},{&quot;key&quot;:&quot;food&quot;,&quot;displayName&quot;:&quot;food&quot;},{&quot;key&quot;:&quot;Job&quot;,&quot;displayName&quot;:&quot;Job&quot;},{&quot;key&quot;:&quot;VAT&quot;,&quot;displayName&quot;:&quot;VAT&quot;},{&quot;key&quot;:&quot;Used vehicles&quot;,&quot;displayName&quot;:&quot;Used vehicles&quot;},{&quot;key&quot;:&quot;Lending&quot;,&quot;displayName&quot;:&quot;Lending&quot;},{&quot;key&quot;:&quot;Money&quot;,&quot;displayName&quot;:&quot;Money&quot;},{&quot;key&quot;:&quot;Appliances&quot;,&quot;displayName&quot;:&quot;Appliances&quot;},{&quot;key&quot;:&quot;online games&quot;,&quot;displayName&quot;:&quot;online games&quot;},{&quot;key&quot;:&quot;Online order&quot;,&quot;displayName&quot;:&quot;Online order&quot;},{&quot;key&quot;:&quot;Trading&quot;,&quot;displayName&quot;:&quot;Trading&quot;},{&quot;key&quot;:&quot;secondary school&quot;,&quot;displayName&quot;:&quot;secondary school&quot;},{&quot;key&quot;:&quot;groom&quot;,&quot;displayName&quot;:&quot;groom&quot;},{&quot;key&quot;:&quot;Ticket&quot;,&quot;displayName&quot;:&quot;Ticket&quot;},{&quot;key&quot;:&quot;podcast&quot;,&quot;displayName&quot;:&quot;podcast&quot;},{&quot;key&quot;:&quot;Online movies&quot;,&quot;displayName&quot;:&quot;Online movies&quot;},{&quot;key&quot;:&quot;TV Series&quot;,&quot;displayName&quot;:&quot;TV Series&quot;},{&quot;key&quot;:&quot;Banking services&quot;,&quot;displayName&quot;:&quot;Banking services&quot;},{&quot;key&quot;:&quot;Finances&quot;,&quot;displayName&quot;:&quot;Finances&quot;},{&quot;key&quot;:&quot;video&quot;,&quot;displayName&quot;:&quot;video&quot;},{&quot;key&quot;:&quot;clocks&quot;,&quot;displayName&quot;:&quot;clocks&quot;},{&quot;key&quot;:&quot;Degree&quot;,&quot;displayName&quot;:&quot;Degree&quot;},{&quot;key&quot;:&quot;online exam&quot;,&quot;displayName&quot;:&quot;online exam&quot;},{&quot;key&quot;:&quot;credit&quot;,&quot;displayName&quot;:&quot;credit&quot;},{&quot;key&quot;:&quot;offers&quot;,&quot;displayName&quot;:&quot;offers&quot;},{&quot;key&quot;:&quot;purchase&quot;,&quot;displayName&quot;:&quot;purchase&quot;},{&quot;key&quot;:&quot;toll&quot;,&quot;displayName&quot;:&quot;toll&quot;},{&quot;key&quot;:&quot;health&quot;,&quot;displayName&quot;:&quot;health&quot;},{&quot;key&quot;:&quot;Gold&quot;,&quot;displayName&quot;:&quot;Gold&quot;},{&quot;key&quot;:&quot;Stocks&quot;,&quot;displayName&quot;:&quot;Stocks&quot;},{&quot;key&quot;:&quot;loan&quot;,&quot;displayName&quot;:&quot;loan&quot;},{&quot;key&quot;:&quot;car loan&quot;,&quot;displayName&quot;:&quot;car loan&quot;},{&quot;key&quot;:&quot;streaming&quot;,&quot;displayName&quot;:&quot;streaming&quot;},{&quot;key&quot;:&quot;Real estate&quot;,&quot;displayName&quot;:&quot;Real estate&quot;},{&quot;key&quot;:&quot;bikes&quot;,&quot;displayName&quot;:&quot;bikes&quot;},{&quot;key&quot;:&quot;scooters&quot;,&quot;displayName&quot;:&quot;scooters&quot;},{&quot;key&quot;:&quot;garage&quot;,&quot;displayName&quot;:&quot;garage&quot;},{&quot;key&quot;:&quot;Digital Wallets&quot;,&quot;displayName&quot;:&quot;Digital Wallets&quot;},{&quot;key&quot;:&quot;b2b&quot;,&quot;displayName&quot;:&quot;b2b&quot;},{&quot;key&quot;:&quot;car owners&quot;,&quot;displayName&quot;:&quot;car owners&quot;},{&quot;key&quot;:&quot;Higher studies&quot;,&quot;displayName&quot;:&quot;Higher studies&quot;},{&quot;key&quot;:&quot;travel&quot;,&quot;displayName&quot;:&quot;travel&quot;},{&quot;key&quot;:&quot;online shopping&quot;,&quot;displayName&quot;:&quot;online shopping&quot;},{&quot;key&quot;:&quot;AC&quot;,&quot;displayName&quot;:&quot;AC&quot;},{&quot;key&quot;:&quot;washing machine&quot;,&quot;displayName&quot;:&quot;washing machine&quot;},{&quot;key&quot;:&quot;Grocery&quot;,&quot;displayName&quot;:&quot;Grocery&quot;},{&quot;key&quot;:&quot;kitchen&quot;,&quot;displayName&quot;:&quot;kitchen&quot;},{&quot;key&quot;:&quot;interest&quot;,&quot;displayName&quot;:&quot;interest&quot;},{&quot;key&quot;:&quot;Matrimony&quot;,&quot;displayName&quot;:&quot;Matrimony&quot;},{&quot;key&quot;:&quot;Monthly income&quot;,&quot;displayName&quot;:&quot;Monthly income&quot;},{&quot;key&quot;:&quot;Income tax&quot;,&quot;displayName&quot;:&quot;Income tax&quot;},{&quot;key&quot;:&quot;Online&quot;,&quot;displayName&quot;:&quot;Online&quot;},{&quot;key&quot;:&quot;misc&quot;,&quot;displayName&quot;:&quot;misc&quot;},{&quot;key&quot;:&quot;stores&quot;,&quot;displayName&quot;:&quot;stores&quot;},{&quot;key&quot;:&quot;Real money&quot;,&quot;displayName&quot;:&quot;Real money&quot;},{&quot;key&quot;:&quot;Scoring&quot;,&quot;displayName&quot;:&quot;Scoring&quot;},{&quot;key&quot;:&quot;path labs&quot;,&quot;displayName&quot;:&quot;path labs&quot;},{&quot;key&quot;:&quot;Life Insurance&quot;,&quot;displayName&quot;:&quot;Life Insurance&quot;},{&quot;key&quot;:&quot;OTT&quot;,&quot;displayName&quot;:&quot;OTT&quot;},{&quot;key&quot;:&quot;Forex&quot;,&quot;displayName&quot;:&quot;Forex&quot;},{&quot;key&quot;:&quot;cards&quot;,&quot;displayName&quot;:&quot;cards&quot;},{&quot;key&quot;:&quot;Learning&quot;,&quot;displayName&quot;:&quot;Learning&quot;},{&quot;key&quot;:&quot;Clothing&quot;,&quot;displayName&quot;:&quot;Clothing&quot;},{&quot;key&quot;:&quot;vehicles&quot;,&quot;displayName&quot;:&quot;vehicles&quot;},{&quot;key&quot;:&quot;Graduate&quot;,&quot;displayName&quot;:&quot;Graduate&quot;},{&quot;key&quot;:&quot;Cab&quot;,&quot;displayName&quot;:&quot;Cab&quot;},{&quot;key&quot;:&quot;aggregators&quot;,&quot;displayName&quot;:&quot;aggregators&quot;},{&quot;key&quot;:&quot;Foreign bank&quot;,&quot;displayName&quot;:&quot;Foreign bank&quot;},{&quot;key&quot;:&quot;videos&quot;,&quot;displayName&quot;:&quot;videos&quot;},{&quot;key&quot;:&quot;Toys&quot;,&quot;displayName&quot;:&quot;Toys&quot;},{&quot;key&quot;:&quot;debit&quot;,&quot;displayName&quot;:&quot;debit&quot;},{&quot;key&quot;:&quot;loans&quot;,&quot;displayName&quot;:&quot;loans&quot;},{&quot;key&quot;:&quot;Flat&quot;,&quot;displayName&quot;:&quot;Flat&quot;},{&quot;key&quot;:&quot;gambling&quot;,&quot;displayName&quot;:&quot;gambling&quot;},{&quot;key&quot;:&quot;delivery&quot;,&quot;displayName&quot;:&quot;delivery&quot;},{&quot;key&quot;:&quot;buffet&quot;,&quot;displayName&quot;:&quot;buffet&quot;},{&quot;key&quot;:&quot;Income&quot;,&quot;displayName&quot;:&quot;Income&quot;},{&quot;key&quot;:&quot;GST&quot;,&quot;displayName&quot;:&quot;GST&quot;},{&quot;key&quot;:&quot;Used cars&quot;,&quot;displayName&quot;:&quot;Used cars&quot;},{&quot;key&quot;:&quot;cryptocurrency&quot;,&quot;displayName&quot;:&quot;cryptocurrency&quot;},{&quot;key&quot;:&quot;commute&quot;,&quot;displayName&quot;:&quot;commute&quot;},{&quot;key&quot;:&quot;bike&quot;,&quot;displayName&quot;:&quot;bike&quot;},{&quot;key&quot;:&quot;gym&quot;,&quot;displayName&quot;:&quot;gym&quot;},{&quot;key&quot;:&quot;food orders&quot;,&quot;displayName&quot;:&quot;food orders&quot;},{&quot;key&quot;:&quot;Crypto&quot;,&quot;displayName&quot;:&quot;Crypto&quot;},{&quot;key&quot;:&quot;Audibles&quot;,&quot;displayName&quot;:&quot;Audibles&quot;},{&quot;key&quot;:&quot;picture&quot;,&quot;displayName&quot;:&quot;picture&quot;},{&quot;key&quot;:&quot;Travel booking&quot;,&quot;displayName&quot;:&quot;Travel booking&quot;},{&quot;key&quot;:&quot;Old cars&quot;,&quot;displayName&quot;:&quot;Old cars&quot;},{&quot;key&quot;:&quot;watch accessories&quot;,&quot;displayName&quot;:&quot;watch accessories&quot;},{&quot;key&quot;:&quot;appliances&quot;,&quot;displayName&quot;:&quot;appliances&quot;},{&quot;key&quot;:&quot;home&quot;,&quot;displayName&quot;:&quot;home&quot;},{&quot;key&quot;:&quot;banking&quot;,&quot;displayName&quot;:&quot;banking&quot;},{&quot;key&quot;:&quot;Online tests&quot;,&quot;displayName&quot;:&quot;Online tests&quot;},{&quot;key&quot;:&quot;TV&quot;,&quot;displayName&quot;:&quot;TV&quot;},{&quot;key&quot;:&quot;fantasy&quot;,&quot;displayName&quot;:&quot;fantasy&quot;},{&quot;key&quot;:&quot;House&quot;,&quot;displayName&quot;:&quot;House&quot;},{&quot;key&quot;:&quot;Fixed deposit&quot;,&quot;displayName&quot;:&quot;Fixed deposit&quot;},{&quot;key&quot;:&quot;primay schools&quot;,&quot;displayName&quot;:&quot;primay schools&quot;},{&quot;key&quot;:&quot;marriage&quot;,&quot;displayName&quot;:&quot;marriage&quot;},{&quot;key&quot;:&quot;Entertainment&quot;,&quot;displayName&quot;:&quot;Entertainment&quot;},{&quot;key&quot;:&quot;Medical&quot;,&quot;displayName&quot;:&quot;Medical&quot;},{&quot;key&quot;:&quot;public sector banks&quot;,&quot;displayName&quot;:&quot;public sector banks&quot;},{&quot;key&quot;:&quot;QSR&quot;,&quot;displayName&quot;:&quot;QSR&quot;},{&quot;key&quot;:&quot;fasttags&quot;,&quot;displayName&quot;:&quot;fasttags&quot;},{&quot;key&quot;:&quot;tests&quot;,&quot;displayName&quot;:&quot;tests&quot;},{&quot;key&quot;:&quot;workout&quot;,&quot;displayName&quot;:&quot;workout&quot;},{&quot;key&quot;:&quot;Insurance&quot;,&quot;displayName&quot;:&quot;Insurance&quot;},{&quot;key&quot;:&quot;ULIP&quot;,&quot;displayName&quot;:&quot;ULIP&quot;},{&quot;key&quot;:&quot;school&quot;,&quot;displayName&quot;:&quot;school&quot;},{&quot;key&quot;:&quot;classes&quot;,&quot;displayName&quot;:&quot;classes&quot;},{&quot;key&quot;:&quot;Private Banks&quot;,&quot;displayName&quot;:&quot;Private Banks&quot;},{&quot;key&quot;:&quot;banking services&quot;,&quot;displayName&quot;:&quot;banking services&quot;},{&quot;key&quot;:&quot;Government banks&quot;,&quot;displayName&quot;:&quot;Government banks&quot;},{&quot;key&quot;:&quot;Housing&quot;,&quot;displayName&quot;:&quot;Housing&quot;},{&quot;key&quot;:&quot;Rent&quot;,&quot;displayName&quot;:&quot;Rent&quot;},{&quot;key&quot;:&quot;shorts&quot;,&quot;displayName&quot;:&quot;shorts&quot;},{&quot;key&quot;:&quot;Municipal&quot;,&quot;displayName&quot;:&quot;Municipal&quot;},{&quot;key&quot;:&quot;Returns&quot;,&quot;displayName&quot;:&quot;Returns&quot;},{&quot;key&quot;:&quot;Tourist&quot;,&quot;displayName&quot;:&quot;Tourist&quot;},{&quot;key&quot;:&quot;2 wheelers&quot;,&quot;displayName&quot;:&quot;2 wheelers&quot;},{&quot;key&quot;:&quot;games&quot;,&quot;displayName&quot;:&quot;games&quot;},{&quot;key&quot;:&quot;Entrance&quot;,&quot;displayName&quot;:&quot;Entrance&quot;},{&quot;key&quot;:&quot;Bus&quot;,&quot;displayName&quot;:&quot;Bus&quot;},{&quot;key&quot;:&quot;power&quot;,&quot;displayName&quot;:&quot;power&quot;},{&quot;key&quot;:&quot;Digital&quot;,&quot;displayName&quot;:&quot;Digital&quot;},{&quot;key&quot;:&quot;12th&quot;,&quot;displayName&quot;:&quot;12th&quot;},{&quot;key&quot;:&quot;life event&quot;,&quot;displayName&quot;:&quot;life event&quot;},{&quot;key&quot;:&quot;Music&quot;,&quot;displayName&quot;:&quot;Music&quot;},{&quot;key&quot;:&quot;songs&quot;,&quot;displayName&quot;:&quot;songs&quot;},{&quot;key&quot;:&quot;Online medicine stores&quot;,&quot;displayName&quot;:&quot;Online medicine stores&quot;},{&quot;key&quot;:&quot;PF&quot;,&quot;displayName&quot;:&quot;PF&quot;},{&quot;key&quot;:&quot;Social&quot;,&quot;displayName&quot;:&quot;Social&quot;},{&quot;key&quot;:&quot;stories&quot;,&quot;displayName&quot;:&quot;stories&quot;},{&quot;key&quot;:&quot;Commercial&quot;,&quot;displayName&quot;:&quot;Commercial&quot;},{&quot;key&quot;:&quot;Used bikes&quot;,&quot;displayName&quot;:&quot;Used bikes&quot;},{&quot;key&quot;:&quot;second hand&quot;,&quot;displayName&quot;:&quot;second hand&quot;},{&quot;key&quot;:&quot;Old bikes&quot;,&quot;displayName&quot;:&quot;Old bikes&quot;},{&quot;key&quot;:&quot;Wallets&quot;,&quot;displayName&quot;:&quot;Wallets&quot;},{&quot;key&quot;:&quot;Bitcoin&quot;,&quot;displayName&quot;:&quot;Bitcoin&quot;},{&quot;key&quot;:&quot;daily&quot;,&quot;displayName&quot;:&quot;daily&quot;},{&quot;key&quot;:&quot;deals&quot;,&quot;displayName&quot;:&quot;deals&quot;},{&quot;key&quot;:&quot;promotions&quot;,&quot;displayName&quot;:&quot;promotions&quot;},{&quot;key&quot;:&quot;coupons&quot;,&quot;displayName&quot;:&quot;coupons&quot;},{&quot;key&quot;:&quot;marketplace&quot;,&quot;displayName&quot;:&quot;marketplace&quot;},{&quot;key&quot;:&quot;road&quot;,&quot;displayName&quot;:&quot;road&quot;},{&quot;key&quot;:&quot;exercise&quot;,&quot;displayName&quot;:&quot;exercise&quot;},{&quot;key&quot;:&quot;online food&quot;,&quot;displayName&quot;:&quot;online food&quot;},{&quot;key&quot;:&quot;FD&quot;,&quot;displayName&quot;:&quot;FD&quot;},{&quot;key&quot;:&quot;Recurring deposits&quot;,&quot;displayName&quot;:&quot;Recurring deposits&quot;},{&quot;key&quot;:&quot;Jobs&quot;,&quot;displayName&quot;:&quot;Jobs&quot;},{&quot;key&quot;:&quot;career&quot;,&quot;displayName&quot;:&quot;career&quot;},{&quot;key&quot;:&quot;Audio&quot;,&quot;displayName&quot;:&quot;Audio&quot;},{&quot;key&quot;:&quot;Streaming&quot;,&quot;displayName&quot;:&quot;Streaming&quot;},{&quot;key&quot;:&quot;Parents&quot;,&quot;displayName&quot;:&quot;Parents&quot;},{&quot;key&quot;:&quot;Kids&quot;,&quot;displayName&quot;:&quot;Kids&quot;},{&quot;key&quot;:&quot;Current&quot;,&quot;displayName&quot;:&quot;Current&quot;},{&quot;key&quot;:&quot;Online tickets&quot;,&quot;displayName&quot;:&quot;Online tickets&quot;},{&quot;key&quot;:&quot;Prepaid&quot;,&quot;displayName&quot;:&quot;Prepaid&quot;},{&quot;key&quot;:&quot;Reach&quot;,&quot;displayName&quot;:&quot;Reach&quot;},{&quot;key&quot;:&quot;Retargeting&quot;,&quot;displayName&quot;:&quot;Retargeting&quot;},{&quot;key&quot;:&quot;Xsafe&quot;,&quot;displayName&quot;:&quot;Xsafe&quot;},{&quot;key&quot;:&quot;Family&quot;,&quot;displayName&quot;:&quot;Family&quot;},{&quot;key&quot;:&quot;Awareness&quot;,&quot;displayName&quot;:&quot;Awareness&quot;},{&quot;key&quot;:&quot;Mobility&quot;,&quot;displayName&quot;:&quot;Mobility&quot;},{&quot;key&quot;:&quot;Broadband&quot;,&quot;displayName&quot;:&quot;Broadband&quot;},{&quot;key&quot;:&quot;Acquisition&quot;,&quot;displayName&quot;:&quot;Acquisition&quot;},{&quot;key&quot;:&quot;Postpaid&quot;,&quot;displayName&quot;:&quot;Postpaid&quot;},{&quot;key&quot;:&quot;Trigger&quot;,&quot;displayName&quot;:&quot;Trigger&quot;},{&quot;key&quot;:&quot;Homes&quot;,&quot;displayName&quot;:&quot;Homes&quot;},{&quot;key&quot;:&quot;DTH&quot;,&quot;displayName&quot;:&quot;DTH&quot;},{&quot;key&quot;:&quot;Non-Mobility&quot;,&quot;displayName&quot;:&quot;Non-Mobility&quot;},{&quot;key&quot;:&quot;Drop Off&quot;,&quot;displayName&quot;:&quot;Drop Off&quot;},{&quot;key&quot;:&quot;Behavioral&quot;,&quot;displayName&quot;:&quot;Behavioral&quot;},{&quot;key&quot;:&quot;Porting&quot;,&quot;displayName&quot;:&quot;Porting&quot;},{&quot;key&quot;:&quot;Address&quot;,&quot;displayName&quot;:&quot;Address&quot;},{&quot;key&quot;:&quot;Black&quot;,&quot;displayName&quot;:&quot;Black&quot;},{&quot;key&quot;:&quot;GADs&quot;,&quot;displayName&quot;:&quot;GADs&quot;},{&quot;key&quot;:&quot;Continuity&quot;,&quot;displayName&quot;:&quot;Continuity&quot;},{&quot;key&quot;:&quot;Expiry&quot;,&quot;displayName&quot;:&quot;Expiry&quot;},{&quot;key&quot;:&quot;Top Up&quot;,&quot;displayName&quot;:&quot;Top Up&quot;},{&quot;key&quot;:&quot;Winback&quot;,&quot;displayName&quot;:&quot;Winback&quot;},{&quot;key&quot;:&quot;Custom plan&quot;,&quot;displayName&quot;:&quot;Custom plan&quot;},{&quot;key&quot;:&quot;UPS&quot;,&quot;displayName&quot;:&quot;UPS&quot;},{&quot;key&quot;:&quot;Up Sell&quot;,&quot;displayName&quot;:&quot;Up Sell&quot;},{&quot;key&quot;:&quot;Mesh&quot;,&quot;displayName&quot;:&quot;Mesh&quot;},{&quot;key&quot;:&quot;Claim Benefits&quot;,&quot;displayName&quot;:&quot;Claim Benefits&quot;},{&quot;key&quot;:&quot;VAS&quot;,&quot;displayName&quot;:&quot;VAS&quot;},{&quot;key&quot;:&quot;Customer experience&quot;,&quot;displayName&quot;:&quot;Customer experience&quot;},{&quot;key&quot;:&quot;Add tobill&quot;,&quot;displayName&quot;:&quot;Add tobill&quot;},{&quot;key&quot;:&quot;Engagement&quot;,&quot;displayName&quot;:&quot;Engagement&quot;},{&quot;key&quot;:&quot;Fixed plan&quot;,&quot;displayName&quot;:&quot;Fixed plan&quot;},{&quot;key&quot;:&quot;Cross Sell&quot;,&quot;displayName&quot;:&quot;Cross Sell&quot;},{&quot;key&quot;:&quot;Xstream&quot;,&quot;displayName&quot;:&quot;Xstream&quot;},{&quot;key&quot;:&quot;XPP&quot;,&quot;displayName&quot;:&quot;XPP&quot;},{&quot;key&quot;:&quot;Wynk&quot;,&quot;displayName&quot;:&quot;Wynk&quot;},{&quot;key&quot;:&quot;Hello Tune&quot;,&quot;displayName&quot;:&quot;Hello Tune&quot;},{&quot;key&quot;:&quot;Lead&quot;,&quot;displayName&quot;:&quot;Lead&quot;},{&quot;key&quot;:&quot;Referral&quot;,&quot;displayName&quot;:&quot;Referral&quot;},{&quot;key&quot;:&quot;Install&quot;,&quot;displayName&quot;:&quot;Install&quot;}]}}</pre>
+                        </div>
+                    </div>
+                </div>
+                                            </span>
+                                        <span class="piece-of-evidence">
+
+    <script>
+        function copyContent(id) {
+            console.log("copy content of " + id)
+            const content = document.getElementById(id).innerText
+            navigator.clipboard.writeText(content);
+        }
+    </script>
+
+                <a name="report-data-16f6b621-281c-49b0-823d-d1597efad26e"></a>
+                <span>
+                    <button type="button" class="btn btn-success btn-sm" data-toggle="collapse"
+                            data-target="#reportData-EVIDENCE-3-1">
+                        Tags selected for create audience
+                    </button>
+                </span>
+                <div class="rest-query-details">
+                    <div class="collapse multi-collapse" id="reportData-EVIDENCE-3-1" tabindex="-1" role="dialog"
+                         aria-labelledby="restModalLabel" aria-hidden="true">
+                        <div class="card">
+                            <h4 class="card-header" id="restModalLabel">
+                                Tags selected for create audience
+                            <a role="button" class="btn btn-xs copy-button" onclick="copyContent('reportDataContent-EVIDENCE-3-1')">
+                                <i class="bi bi-clipboard"></i>&nbsp;Copy
+                            </a>
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <pre id="reportDataContent-EVIDENCE-3-1">[verification, device]</pre>
+                        </div>
+                    </div>
+                </div>
+                                            </span>
+                                </span>
+                        </div>
+                    </td>
+
+                    <td width="130"><span class="top-level-step">SUCCESS</span></td>
+                    <td width="100"><span class="top-level-step">444ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="50" class="step-icon">
+                        <a name="3"></a>
+                            <span style="margin-left: 20px;"
+                                  class="top-level-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="top-level-step">
+                                                When Create audience with partner key "CLM_PULL" and validate audience is created successfully
+                                        </span>
+                            <span class="evidence">
+                                        <span class="piece-of-evidence">
+
+    <script>
+        function copyContent(id) {
+            console.log("copy content of " + id)
+            const content = document.getElementById(id).innerText
+            navigator.clipboard.writeText(content);
+        }
+    </script>
+
+                <a name="report-data-209e5a6b-08c2-4daf-b7bb-aacb8f6c8558"></a>
+                <span>
+                    <button type="button" class="btn btn-success btn-sm" data-toggle="collapse"
+                            data-target="#reportData-EVIDENCE-4-0">
+                        Create audience request
+                    </button>
+                </span>
+                <div class="rest-query-details">
+                    <div class="collapse multi-collapse" id="reportData-EVIDENCE-4-0" tabindex="-1" role="dialog"
+                         aria-labelledby="restModalLabel" aria-hidden="true">
+                        <div class="card">
+                            <h4 class="card-header" id="restModalLabel">
+                                Create audience request
+                            <a role="button" class="btn btn-xs copy-button" onclick="copyContent('reportDataContent-EVIDENCE-4-0')">
+                                <i class="bi bi-clipboard"></i>&nbsp;Copy
+                            </a>
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <pre id="reportDataContent-EVIDENCE-4-0">{&quot;name&quot;:&quot;auto_audience_1794902086208&quot;,&quot;description&quot;:&quot;Created by automation&quot;,&quot;tags&quot;:[&quot;verification&quot;,&quot;device&quot;],&quot;partnerInfo&quot;:[{&quot;id&quot;:&quot;68ee1b14b51eda1d00bb2398&quot;,&quot;partnerKey&quot;:&quot;CLM_PULL&quot;,&quot;displayName&quot;:&quot;CLM_PULL&quot;,&quot;deliveryMechanism&quot;:{&quot;PULL&quot;:{&quot;active&quot;:true,&quot;selected&quot;:true}},&quot;name&quot;:&quot;CLM_PULL&quot;,&quot;status&quot;:&quot;ACTIVE&quot;}]}</pre>
+                        </div>
+                    </div>
+                </div>
+                                            </span>
+                                        <span class="piece-of-evidence">
+
+    <script>
+        function copyContent(id) {
+            console.log("copy content of " + id)
+            const content = document.getElementById(id).innerText
+            navigator.clipboard.writeText(content);
+        }
+    </script>
+
+                <a name="report-data-0b6156dd-b1ac-4c04-b323-5580abb764b1"></a>
+                <span>
+                    <button type="button" class="btn btn-success btn-sm" data-toggle="collapse"
+                            data-target="#reportData-EVIDENCE-4-1">
+                        Partner object id used
+                    </button>
+                </span>
+                <div class="rest-query-details">
+                    <div class="collapse multi-collapse" id="reportData-EVIDENCE-4-1" tabindex="-1" role="dialog"
+                         aria-labelledby="restModalLabel" aria-hidden="true">
+                        <div class="card">
+                            <h4 class="card-header" id="restModalLabel">
+                                Partner object id used
+                            <a role="button" class="btn btn-xs copy-button" onclick="copyContent('reportDataContent-EVIDENCE-4-1')">
+                                <i class="bi bi-clipboard"></i>&nbsp;Copy
+                            </a>
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <pre id="reportDataContent-EVIDENCE-4-1">CLM_PULL=68ee1b14b51eda1d00bb2398</pre>
+                        </div>
+                    </div>
+                </div>
+                                            </span>
+                                        <span class="piece-of-evidence">
+
+    <script>
+        function copyContent(id) {
+            console.log("copy content of " + id)
+            const content = document.getElementById(id).innerText
+            navigator.clipboard.writeText(content);
+        }
+    </script>
+
+                <a name="report-data-766742ce-6e52-4e71-90d9-f30cf7517996"></a>
+                <span>
+                    <button type="button" class="btn btn-success btn-sm" data-toggle="collapse"
+                            data-target="#reportData-EVIDENCE-4-2">
+                        Create audience response
+                    </button>
+                </span>
+                <div class="rest-query-details">
+                    <div class="collapse multi-collapse" id="reportData-EVIDENCE-4-2" tabindex="-1" role="dialog"
+                         aria-labelledby="restModalLabel" aria-hidden="true">
+                        <div class="card">
+                            <h4 class="card-header" id="restModalLabel">
+                                Create audience response
+                            <a role="button" class="btn btn-xs copy-button" onclick="copyContent('reportDataContent-EVIDENCE-4-2')">
+                                <i class="bi bi-clipboard"></i>&nbsp;Copy
+                            </a>
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <pre id="reportDataContent-EVIDENCE-4-2">{&quot;data&quot;:{&quot;id&quot;:&quot;VXR0&quot;,&quot;name&quot;:&quot;auto_audience_1794902086208&quot;,&quot;description&quot;:&quot;Created by automation&quot;,&quot;tags&quot;:[&quot;verification&quot;,&quot;device&quot;],&quot;partnerInfo&quot;:[{&quot;id&quot;:&quot;6964d30a127d5effb761faf4&quot;,&quot;name&quot;:&quot;CLM_PULL&quot;,&quot;status&quot;:null,&quot;deliveryMechanism&quot;:{&quot;PULL&quot;:{&quot;active&quot;:true,&quot;refreshCycle&quot;:null}}}],&quot;status&quot;:&quot;DRAFT&quot;,&quot;scope&quot;:&quot;PERSISTENT&quot;,&quot;rule&quot;:null,&quot;sourcesName&quot;:null,&quot;attributesName&quot;:null,&quot;visibility&quot;:&quot;PRIVATE&quot;,&quot;createdBy&quot;:&quot;shikha.singh@airtel.com&quot;,&quot;updatedBy&quot;:null,&quot;createdAt&quot;:&quot;2026-11-17T07:54:46.560888677Z&quot;,&quot;updatedAt&quot;:&quot;2026-11-17T07:54:46.560888677Z&quot;}}</pre>
+                        </div>
+                    </div>
+                </div>
+                                            </span>
+                                </span>
+                        </div>
+                    </td>
+
+                    <td width="130"><span class="top-level-step">SUCCESS</span></td>
+                    <td width="100"><span class="top-level-step">317ms</span></td>
+                </tr>
+            <tr class="test-SUCCESS">
+                    <td colspan="2"></td>
+                <td width="130"><span class="top-level-step"><em>SUCCESS</em></span></td>
+                <td width="100"><span class="top-level-step"><em>1.94s</em></span></td>
+            </tr>
+
+        </table>
+    </div>
+</div>
+
+<div id="beforefooter"></div>
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <span class="version">Serenity BDD version 4.3.2</span>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function toggleDiv(divId) {
+        $("#" + divId).toggle();
+        var $icon = $(".img" + divId);
+        $icon.toggleClass("bi-caret-right-square");
+        $icon.toggleClass("bi-caret-down-square");
+    }
+</script>
+
+
+<script type="text/javascript">
+    //<![CDATA[
+
+    $(document).ready(function () {
+        $('img.screenshot').imgPreview({
+            imgCSS: {
+                width: '500px'
+            },
+            distanceFromCursor: {top: 10, left: -200}
+        });
+    });
+
+    //]]>
+</script>
+<div id="imgPreviewContainer" style="position: absolute; top: 612px; left: 355px; display: none; " class=""><img
+            src="" style="display: none; "></div>
+<div id="imgPreviewContainer2" style="position: absolute; top: 925px; left: 320px; display: none; " class="">
+    <img style="width: 200px; display: none; " src=""></div>
+<div id="imgPreviewWithStyles" style="position: absolute; top: 1272px; left: 321px; display: none; " class="">
+    <img style="height: 200px; opacity: 1; display: none; " src=""></div>
+<div id="imgPreviewWithStyles2" style="display: none; position: absolute; "><img style="height: 200px; "></div>
+<div id="imgPreviewWithStyles3" style="display: none; position: absolute; "><img style="height: 200px; "></div>
+
+</div>
+</body>
+</html>

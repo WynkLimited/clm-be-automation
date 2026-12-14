@@ -95,6 +95,11 @@
             <version>1.4.11</version>
         </dependency>
 
+        <!-- Apache POI for Excel (.xlsx) -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.2.5</version>
         <!-- JWT (aligned with auth-manager JwtUtility HS256 signing) -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
