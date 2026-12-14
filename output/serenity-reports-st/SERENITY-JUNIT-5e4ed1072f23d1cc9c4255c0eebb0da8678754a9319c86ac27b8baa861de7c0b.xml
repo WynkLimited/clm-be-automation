@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Attribute catalog onboarding" skipped="0" tests="13" time="2.83" timestamp="2026-12-11 02:17:44"><testcase name="Onboard attributes from Excel and verify success"/><testcase name="Negative - Attribute catalog save with wrong data should fail"/></testsuite>

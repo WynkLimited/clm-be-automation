@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="CLM Attribute Catalog Onboarding API" skipped="0" tests="1" time="1.07" timestamp="2026-11-17 05:54:55"><testcase name="Onboard STRING attributes from excel"><failure message="HTTP status not in 2xx&#10;URL: http://localhost:8083/audience-admin/attribute/catalog/v1/save&#10;Method: POST&#10;Expected: [200, 201, 202, 204]&#10;Actual: 400&#10;Body: {&quot;errorCode&quot;:6061,&quot;errorMsg&quot;:&quot;Am Term and source name combination already exists&quot;}" type="java.lang.AssertionError">HTTP status not in 2xx
+URL: http://localhost:8083/audience-admin/attribute/catalog/v1/save
+Method: POST
+Expected: [200, 201, 202, 204]
+Actual: 400
+Body: {"errorCode":6061,"errorMsg":"Am Term and source name combination already exists"}</failure><system-err>HTTP status not in 2xx
+URL: http://localhost:8083/audience-admin/attribute/catalog/v1/save
+Method: POST
+Expected: [200, 201, 202, 204]
+Actual: 400
+Body: {"errorCode":6061,"errorMsg":"Am Term and source name combination already exists"}
+helpers.ApiHelper.fetchApiResponse(ApiHelper.java:166)
+helpers.ApiHelper.post(ApiHelper.java:223)
+services.clm.AttributeCatalogService.saveAttribute(AttributeCatalogService.java:24)
+stepDefinition.api.AttributeCatalogSteps.onboardStringAttributesFromExcel(AttributeCatalogSteps.java:78)
+</system-err></testcase></testsuite>

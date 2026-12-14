@@ -95,6 +95,13 @@
             <version>1.4.11</version>
         </dependency>
 
+        <!-- Apache POI for Excel (.xlsx) -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.2.5</version>
+        </dependency>
+
         <!-- Allure adapters (JUnit4) and commons for attaching results -->
         <!--        <dependency>-->
         <!--            <groupId>io.qameta.allure</groupId>-->

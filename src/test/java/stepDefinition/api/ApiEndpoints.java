@@ -7,5 +7,6 @@ public interface ApiEndpoints {
     String AUDIENCE_SAVE_ENDPOINT = "/audience-admin/audience/v1/save";
     String TAG_CATALOG_LIST_ENDPOINT = "/audience-admin/tag-catalog/v1/list";
     String BASE_URL = "https://uclm-backend-preprod.wynk.in";
-
+//    String ATTRIBUTE_BASE_URL = "http://localhost:8083";
+    String ATTRIBUTE_CATALOG_SAVE_ENDPOINT = "/audience-admin/attribute/catalog/v1/save";
 }
