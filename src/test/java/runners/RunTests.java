@@ -6,9 +6,9 @@ import org.junit.runner.RunWith;
 
 @RunWith(CucumberWithSerenity.class)
 @CucumberOptions(
-        features = {"src/test/resources/features/clm/audienceManager/attributeOnboarding.feature"},
+        features = {"src/test/resources/features/clm/audienceManager"},
         glue = {"stepDefinition.api"},
-        tags = "@clm"
+        tags = "@clm or @clmtest"
 )
 public class RunTests {
 }

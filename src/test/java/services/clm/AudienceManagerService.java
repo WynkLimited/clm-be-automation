@@ -34,7 +34,27 @@ public class AudienceManagerService extends BaseServiceClient implements ApiEndp
 
     public Response createAudience(String body, Map<String, String> queryParams, boolean checkStatus) {
         Response response = patch(BASE_URL, queryParams, authHeaders(), body, ContentType.JSON, AUDIENCE_SAVE_ENDPOINT, checkStatus);
-        System.out.println("response: " + response.getBody().asString());
+        System.out.println("create audience response: " + response.getBody().asString());
+        return response;
+    }
+
+    public Response listAudiences(String body, Map<String, String> queryParams, boolean checkStatus) {
+        Response response = post(BASE_URL, queryParams, authHeaders(), body, ContentType.JSON, AUDIENCE_LIST_ENDPOINT, checkStatus);
+        System.out.println("list of audiences response: " + response.getBody().asString());
+        return response;
+    }
+
+    public Response listAttributeCatalog(String body, Map<String, String> queryParams, boolean checkStatus) {
+        Response response = post(BASE_URL, queryParams, authHeaders(), body, ContentType.JSON,
+                ATTRIBUTE_CATALOG_LIST_ENDPOINT, checkStatus);
+        System.out.println("list of attribute catalog response: " + response.getBody().asString());
+        return response;
+    }
+
+    public Response fetchAudience(String audienceId, boolean checkStatus) {
+        Map<String, String> query = Map.of("audienceId", audienceId);
+        Response response = get(BASE_URL, query, AUDIENCE_FETCH_ENDPOINT, authHeaders(), ContentType.JSON, checkStatus);
+        System.out.println("fetch audience details response: " + response.getBody().asString());
         return response;
     }
 }

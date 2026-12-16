@@ -113,6 +113,13 @@ public class ApiHelper {
 
     requestLog = "Request body: " + body;
 
+        log.info("API request\nurl={}\ntype={}\nquery={}\nheaders={}\nbody={}\n\n\n",
+                requestUrl, requestType, queryParams, body);
+        System.out.println("API request | url=" + requestUrl
+                + " | type=" + requestType
+                + " | query=" + queryParams
+                + " | body=" + body);
+
     String headerData = "";
 
     if (headers != null) {
@@ -210,6 +217,12 @@ private RequestSpecification prepareRequestParams(Map<String, String> queryParam
     protected  Response post(String baseUrl, Map<String, String> param, String body, String endPoint,ContentType contentType, boolean checkStatus) {
         String endpointPath = baseUrl + endPoint;
         return fetchApiResponse(endpointPath, RequestType.POST.name(), body, param, null, contentType, checkStatus, null);
+    }
+
+    protected Response post(String baseUrl, Map<String, String> param, List<Header> headers, String body,
+                            ContentType contentType, String endPoint, boolean checkStatus) {
+        String endpointPath = baseUrl + endPoint;
+        return fetchApiResponse(endpointPath, RequestType.POST.name(), body, param, headers, contentType, checkStatus, null);
     }
 
     protected  Response patch(String baseUrl, Map<String, String> param, List<Header> headers,String body, ContentType contentType,String endPoint, boolean checkStatus) {
