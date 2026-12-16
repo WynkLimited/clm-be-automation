@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="8" name="CLM Audience Manager Create and Publish" skipped="0" tests="17" time="31.04" timestamp="2026-12-16 11:17:22"><testcase name="Create draft audience from partner and publish with rule using attributes"/><testcase name="Create draft audience from partner and publish with rule using attributes, audience list and user behaviour"><failure message="HTTP status not in 2xx&#10;URL: https://uclm-backend-preprod.wynk.in/audience-admin/audience/v1/save&#10;Method: PATCH&#10;Expected: [200, 201, 202, 204]&#10;Actual: 400&#10;Body: {&quot;errorCode&quot;:4182,&quot;errorMsg&quot;:&quot;Other's PRIVATE derived audience cannot be used in rule&quot;}" type="java.lang.AssertionError">HTTP status not in 2xx
+URL: https://uclm-backend-preprod.wynk.in/audience-admin/audience/v1/save
+Method: PATCH
+Expected: [200, 201, 202, 204]
+Actual: 400
+Body: {"errorCode":4182,"errorMsg":"Other's PRIVATE derived audience cannot be used in rule"}</failure><system-err>HTTP status not in 2xx
+URL: https://uclm-backend-preprod.wynk.in/audience-admin/audience/v1/save
+Method: PATCH
+Expected: [200, 201, 202, 204]
+Actual: 400
+Body: {"errorCode":4182,"errorMsg":"Other's PRIVATE derived audience cannot be used in rule"}
+helpers.ApiHelper.fetchApiResponse(ApiHelper.java:173)
+helpers.ApiHelper.patch(ApiHelper.java:230)
+services.clm.AudienceManagerService.createAudience(AudienceManagerService.java:36)
+stepDefinition.api.CreateAndPublishAudience.publishDraftAudienceWithRule(CreateAndPublishAudience.java:191)
+</system-err></testcase><testcase name="Create draft audience from partner and publish with rule using attributes and verify edit functionality"/><testcase name="Negative - Publish audience with wrong data should fail"><failure message="errorCode mismatch&#10;Expected : 4017&#10;Actual   : 4180 expected:&lt;4017&gt; but was:&lt;4180&gt;" type="java.lang.AssertionError">errorCode mismatch
+Expected : 4017
+Actual   : 4180 expected:&lt;4017&gt; but was:&lt;4180&gt;</failure><system-err>errorCode mismatch
+Expected : 4017
+Actual   : 4180 expected:&lt;4017&gt; but was:&lt;4180&gt;
+utilities.BaseAssertion.assertEquals(BaseAssertion.java:21)
+stepDefinition.api.CreateAndPublishAudience.audienceSaveApiShouldFailWithErrorCodeAndErrorMsg(CreateAndPublishAudience.java:362)
+✽.Audience save API should fail with errorCode 4017 and errorMsg "Description cannot be empty"(file:///Users/B0226036/IdeaProjects/uclmAutomation/clm-be-automation/src/test/resources/features/clm/audienceManager/audienceManager1.feature:57)
+</system-err></testcase><testcase name="Negative - Publish audience with hardcoded data and rule from Examples should fail"><failure message="errorCode mismatch&#10;Expected : 4066&#10;Actual   : 4180 expected:&lt;4066&gt; but was:&lt;4180&gt;" type="java.lang.AssertionError">errorCode mismatch
+Expected : 4066
+Actual   : 4180 expected:&lt;4066&gt; but was:&lt;4180&gt;</failure><system-err>errorCode mismatch
+Expected : 4066
+Actual   : 4180 expected:&lt;4066&gt; but was:&lt;4180&gt;
+utilities.BaseAssertion.assertEquals(BaseAssertion.java:21)
+stepDefinition.api.CreateAndPublishAudience.audienceSaveApiShouldFailWithErrorCodeAndErrorMsg(CreateAndPublishAudience.java:362)
+✽.Audience save API should fail with errorCode 4066 and errorMsg "One or more attribute is not present in the system"(file:///Users/B0226036/IdeaProjects/uclmAutomation/clm-be-automation/src/test/resources/features/clm/audienceManager/audienceManager1.feature:78)
+</system-err></testcase><testcase name="Negative - Publish audience without partnerinfo should fail"/><testcase name="Negative - Publish audience without Delivery mechanism should fail"/><testcase name="Create draft audience with nested rules"><failure message="HTTP status not in 2xx&#10;URL: https://uclm-backend-preprod.wynk.in/audience-admin/audience/v1/save&#10;Method: PATCH&#10;Expected: [200, 201, 202, 204]&#10;Actual: 400&#10;Body: {&quot;errorCode&quot;:4182,&quot;errorMsg&quot;:&quot;Other's PRIVATE derived audience cannot be used in rule&quot;}" type="java.lang.AssertionError">HTTP status not in 2xx
+URL: https://uclm-backend-preprod.wynk.in/audience-admin/audience/v1/save
+Method: PATCH
+Expected: [200, 201, 202, 204]
+Actual: 400
+Body: {"errorCode":4182,"errorMsg":"Other's PRIVATE derived audience cannot be used in rule"}</failure><system-err>HTTP status not in 2xx
+URL: https://uclm-backend-preprod.wynk.in/audience-admin/audience/v1/save
+Method: PATCH
+Expected: [200, 201, 202, 204]
+Actual: 400
+Body: {"errorCode":4182,"errorMsg":"Other's PRIVATE derived audience cannot be used in rule"}
+helpers.ApiHelper.fetchApiResponse(ApiHelper.java:173)
+helpers.ApiHelper.patch(ApiHelper.java:230)
+services.clm.AudienceManagerService.createAudience(AudienceManagerService.java:36)
+stepDefinition.api.CreateAndPublishAudience.publishDraftAudienceWithNestedRule(CreateAndPublishAudience.java:313)
+</system-err></testcase></testsuite>
