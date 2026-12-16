@@ -1,6 +1,5 @@
 package factory;
 
-import com.airtel.helper.data.JsonParser;
 import model.request.clm.CreateAudiencePartnerInfo;
 import model.request.clm.CreateAudienceRequest;
 import model.response.clm.partner.DeliveryMechanismConfig;
@@ -11,9 +10,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public final class CreateAudiencePayloadFactory {
+import static helpers.ApiHelper.parseToJson;
 
-    private static final JsonParser JSON_PARSER = new JsonParser();
+public final class CreateAudiencePayloadFactory {
 
     private CreateAudiencePayloadFactory() {
     }
@@ -22,7 +21,7 @@ public final class CreateAudiencePayloadFactory {
      * Builds create-audience JSON body from partner info + tags.
      */
     public static String buildRequestBody(PartnerInfoItem sourcePartner, List<String> tags) {
-        return JSON_PARSER.convertToJson(buildRequest(sourcePartner, tags));
+        return parseToJson(buildRequest(sourcePartner, tags));
     }
 
     public static CreateAudienceRequest buildRequest(PartnerInfoItem sourcePartner, List<String> tags) {
