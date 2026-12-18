@@ -8,7 +8,7 @@ import org.junit.runner.RunWith;
 @CucumberOptions(
         features = {"src/test/resources/features/clm/audienceManager"},
         glue = {"stepDefinition.api"},
-        tags = "@clmtest"
+        tags = "@clm"
 )
 public class RunTests {
 }

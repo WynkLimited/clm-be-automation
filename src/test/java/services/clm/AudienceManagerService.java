@@ -51,6 +51,14 @@ public class AudienceManagerService extends BaseServiceClient implements ApiEndp
         return response;
     }
 
+    public Response fetchCustomerListAttribute(String attributeId, boolean checkStatus) {
+        Map<String, String> query = Map.of("id", attributeId);
+        Response response = get(BASE_URL, query, CUSTOMER_LIST_ATTRIBUTE_FETCH_ENDPOINT, authHeaders(),
+                ContentType.JSON, checkStatus);
+        System.out.println("customer list attribute fetch response: " + response.getBody().asString());
+        return response;
+    }
+
     public Response fetchAudience(String audienceId, boolean checkStatus) {
         Map<String, String> query = Map.of("audienceId", audienceId);
         Response response = get(BASE_URL, query, AUDIENCE_FETCH_ENDPOINT, authHeaders(), ContentType.JSON, checkStatus);

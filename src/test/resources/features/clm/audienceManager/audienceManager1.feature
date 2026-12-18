@@ -18,6 +18,28 @@ Feature: CLM Audience Manager Create and Publish
     Then Validate created audience is present in published audience list
     Then Validate created audience details from fetch API
 
+  @clm @regression
+  Scenario: Create draft audience from partner and publish with rule using custom file
+    When Fetch partner "CLM_PULL" from audience manager partner info API
+    When Fetch first 2 tags from audience tag catalog API
+    When Create draft audience using selected partner and tags
+    When Publish draft audience with rule:
+      | combinator | not   | groupType  | ruleType    | operator | attributeName                          | valueType | value | mvelValue |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EXISTS   | CL_7874517113481660.primary_identifier | STRING    |       | ''        |
+    Then Validate created audience is present in published audience list
+    Then Validate created audience details from fetch API
+
+  @clm @regression
+  Scenario: Create draft audience from partner and publish with rule using derived attribute
+    When Fetch partner "CLM_PULL" from audience manager partner info API
+    When Fetch first 2 tags from audience tag catalog API
+    When Create draft audience using selected partner and tags
+    When Publish draft audience with rule:
+      | combinator | not   | groupType  | ruleType    | operator | attributeName   | valueType | value      | mvelValue    |
+      | OR         | false | RULE_GROUP | SINGLE_RULE | EQ       | SuperExp_toDays | STRING    | 1212323232 | '1212323232' |
+    Then Validate created audience is present in published audience list
+    Then Validate created audience details from fetch API
+
   # Happy Flow using user attributes, audience list and user behaviour
   @clm @regression
   Scenario: Create draft audience from partner and publish with rule using attributes, audience list and user behaviour
@@ -29,6 +51,21 @@ Feature: CLM Audience Manager Create and Publish
       | AND        | false | RULE_GROUP | SINGLE_RULE | EQ       | si               | STRING    | 919818484290 | '919818484290' |
       | OR         | false | RULE_GROUP | SINGLE_RULE | EQ       | DERIVED_AUDIENCE | STRING    | VXRV         | 'VXRV'         |
       | OR         | false | RULE_GROUP | SINGLE_RULE | EQ       | userSegmentRule  | STRING    | delhi        | 'delhi'        |
+    Then Validate created audience is present in published audience list
+    Then Validate created audience details from fetch API
+
+  @clm @regression
+  Scenario: Create draft audience from partner and publish with rule using all types of attributes present
+    When Fetch partner "CLM_PULL" from audience manager partner info API
+    When Fetch first 2 tags from audience tag catalog API
+    When Create draft audience using selected partner and tags
+    When Publish draft audience with rule:
+      | combinator | not   | groupType  | ruleType    | operator | attributeName                          | valueType | value        | mvelValue      |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EQ       | si                                     | STRING    | 919818484290 | '919818484290' |
+      | OR         | false | RULE_GROUP | SINGLE_RULE | EQ       | DERIVED_AUDIENCE                       | STRING    | VXRV         | 'VXRV'         |
+      | OR         | false | RULE_GROUP | SINGLE_RULE | EQ       | userSegmentRule                        | STRING    | delhi        | 'delhi'        |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EXISTS   | CL_7874517113481660.primary_identifier | STRING    |              | ''             |
+      | OR         | false | RULE_GROUP | SINGLE_RULE | EQ       | SuperExp_toDays                        | STRING    | 1212323232   | '1212323232'   |
     Then Validate created audience is present in published audience list
     Then Validate created audience details from fetch API
 
@@ -46,6 +83,56 @@ Feature: CLM Audience Manager Create and Publish
     When Publish draft audience with rule:
       | combinator | not   | groupType  | ruleType    | operator | attributeName | valueType | value | mvelValue |
       | AND        | false | RULE_GROUP | SINGLE_RULE | EQ       | si            | STRING    | 919   | '919'     |
+    Then Validate created audience details from fetch API
+
+  @clm @regression
+  Scenario: Create draft audience from partner and publish with rule using all String attribute operators
+    When Fetch partner "CLM_PULL" from audience manager partner info API
+    When Fetch first 2 tags from audience tag catalog API
+    When Create draft audience using selected partner and tags
+    When Publish draft audience with rule:
+      | combinator | not   | groupType  | ruleType    | operator        | attributeName | valueType | value        | mvelValue      |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EQ              | si_lob        | STRING    | 919818484290 | '919818484290' |
+      | OR         | false | RULE_GROUP | SINGLE_RULE | NEQ             | si_lob        | STRING    | DELHI        | 'DELHI'        |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EXISTS          | si_lob        | STRING    | 919818484291 | '919818484291' |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | DOES_NOT_EXISTS | si_lob        | STRING    | 919818484291 | '919818484291' |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | IN              | si_lob        | STRING    | 919818484291 | '919818484291' |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | NOT_IN          | si_lob        | STRING    | 919818484291 | '919818484291' |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EQCI            | si_lob        | STRING    | 919818484291 | '919818484291' |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | NEQCI           | si_lob        | STRING    | 919818484291 | '919818484291' |
+    Then Validate created audience is present in published audience list
+    Then Validate created audience details from fetch API
+
+  @clm @regression
+  Scenario: Create draft audience from partner and publish with rule using all Number attribute operators
+    When Fetch partner "CLM_PULL" from audience manager partner info API
+    When Fetch first 2 tags from audience tag catalog API
+    When Create draft audience using selected partner and tags
+    When Publish draft audience with rule:
+      | combinator | not   | groupType  | ruleType    | operator        | attributeName | valueType | value        | mvelValue    |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EQ              | circle_id     | NUMBER    | 919818484290 | 919818484290 |
+      | OR         | false | RULE_GROUP | SINGLE_RULE | NEQ             | circle_id     | NUMBER    | 919818484290 | 919818484290 |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EXISTS          | circle_id     | NUMBER    | 919818484291 | 919818484291 |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | DOES_NOT_EXISTS | circle_id     | NUMBER    | 919818484291 | 919818484291 |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | GREATER_THAN    | circle_id     | NUMBER    | 919818484291 | 919818484291 |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | LESS_THAN       | circle_id     | NUMBER    | 919818484291 | 919818484291 |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | IN              | circle_id     | NUMBER    | 919818484291 | 919818484291 |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | NOT_IN          | circle_id     | NUMBER    | 919818484291 | 919818484291 |
+    Then Validate created audience is present in published audience list
+    Then Validate created audience details from fetch API
+
+  @clm @regression
+  Scenario: Create draft audience from partner and publish with rule using all Boolean attribute operators
+    When Fetch partner "CLM_PULL" from audience manager partner info API
+    When Fetch first 2 tags from audience tag catalog API
+    When Create draft audience using selected partner and tags
+    When Publish draft audience with rule:
+      | combinator | not   | groupType  | ruleType    | operator        | attributeName   | valueType | value | mvelValue |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EQ              | isAirtelService | BOOLEAN   | true  | true     |
+      | OR         | false | RULE_GROUP | SINGLE_RULE | NEQ             | isAirtelService | BOOLEAN   | true  | true      |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | EXISTS          | isAirtelService | BOOLEAN   | false | false      |
+      | AND        | false | RULE_GROUP | SINGLE_RULE | DOES_NOT_EXISTS | isAirtelService | BOOLEAN   | false | false     |
+    Then Validate created audience is present in published audience list
     Then Validate created audience details from fetch API
 
   # Negative: publish with wrong data using values(other than rule) from Examples
@@ -109,7 +196,7 @@ Feature: CLM Audience Manager Create and Publish
 
   # Happy: create draft then publish with nested RULE_GROUP
   # group=root -> single rule under root; same group name -> nested RULE_GROUP under root
-  @clmtest @regression @nestedRule
+  @clm @regression @nestedRule
   Scenario: Create draft audience with nested rules
     When Fetch partner "CLM_PULL" from audience manager partner info API
     When Fetch first 2 tags from audience tag catalog API

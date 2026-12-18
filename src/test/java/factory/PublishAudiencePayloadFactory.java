@@ -68,11 +68,11 @@ public final class PublishAudiencePayloadFactory {
     }
 
     private static AudienceRule toSingleRule(AudienceRuleTableRow row) {
-        String value = row.getValue();
+        String rawValue = row.getValue();
         String valueType = blankToDefault(row.getValueType(), "STRING");
-        String mvelValue = row.getMvelValue();
-        if (mvelValue == null || mvelValue.isBlank()) {
-            mvelValue = "STRING".equalsIgnoreCase(valueType) ? "'" + value + "'" : value;
+        String rawMvel = row.getMvelValue();
+        if (rawMvel == null || rawMvel.isBlank()) {
+            rawMvel = "STRING".equalsIgnoreCase(valueType) ? "'" + rawValue + "'" : rawValue;
         }
 
         return AudienceRule.builder()
@@ -81,10 +81,49 @@ public final class PublishAudiencePayloadFactory {
                 .attributeName(row.getAttributeName())
                 .attributeValue(AttributeValue.builder()
                         .type(valueType)
-                        .value(value)
-                        .mvelValue(mvelValue)
+                        .value(typedAttributeValue(valueType, rawValue))
+                        .mvelValue(typedAttributeValue(valueType, rawMvel))
                         .build())
                 .build();
+    }
+
+    public static Object typedAttributeValue(String valueType, String rawValue) {
+        if (rawValue == null || rawValue.isBlank()) {
+            return rawValue;
+        }
+        String trimmed = rawValue.trim();
+        if ("NUMBER".equalsIgnoreCase(valueType)) {
+            if (trimmed.contains(".")) {
+                return Double.valueOf(trimmed);
+            }
+            try {
+                return Long.valueOf(trimmed);
+            } catch (NumberFormatException ex) {
+                return Double.valueOf(trimmed);
+            }
+        }
+        if ("BOOLEAN".equalsIgnoreCase(valueType)) {
+            return Boolean.valueOf(trimmed);
+        }
+        return trimmed;
+    }
+
+    /** Compares typed attribute data; NUMBER ignores Integer/Long/Double representation. */
+    public static boolean attributeDataEquals(String valueType, Object actual, Object expected) {
+        if (actual == null && expected == null) {
+            return true;
+        }
+        if (actual == null || expected == null) {
+            return false;
+        }
+        if ("NUMBER".equalsIgnoreCase(valueType)) {
+            return new java.math.BigDecimal(actual.toString())
+                    .compareTo(new java.math.BigDecimal(expected.toString())) == 0;
+        }
+        if ("BOOLEAN".equalsIgnoreCase(valueType)) {
+            return Boolean.valueOf(actual.toString()).equals(Boolean.valueOf(expected.toString()));
+        }
+        return Objects.equals(actual.toString(), expected.toString());
     }
 
     private static String blankToDefault(String value, String defaultValue) {
@@ -355,13 +394,14 @@ public final class PublishAudiencePayloadFactory {
     }
 
     private static AudienceRule singleRuleFromSimpleRow(Map<String, String> row) {
+        String valueType = blankToDefault(row.get("valueType"), "STRING");
         return AudienceRule.builder()
                 .attributeName(row.get("attributeName"))
                 .type("SINGLE_RULE")
                 .operator(row.get("operator"))
                 .attributeValue(AttributeValue.builder()
-                        .type(blankToDefault(row.get("valueType"), "STRING"))
-                        .value(row.get("value"))
+                        .type(valueType)
+                        .value(typedAttributeValue(valueType, row.get("value")))
                         .build())
                 .build();
     }
@@ -426,10 +466,10 @@ public final class PublishAudiencePayloadFactory {
         String valueType = blankToDefault(row.getValueType(), "STRING");
         AttributeValue.AttributeValueBuilder valueBuilder = AttributeValue.builder()
                 .type(valueType)
-                .value(row.getValue());
+                .value(typedAttributeValue(valueType, row.getValue()));
 
         if (row.getMvelValue() != null && !row.getMvelValue().isBlank()) {
-            valueBuilder.mvelValue(row.getMvelValue());
+            valueBuilder.mvelValue(typedAttributeValue(valueType, row.getMvelValue()));
         }
 
         return AudienceRule.builder()

@@ -168,10 +168,30 @@ public class CreateAndPublishAudience extends BaseAssertion {
         Serenity.recordReportData().withTitle("Attribute catalog response")
                 .andContents(catalogResponseBody);
 
+        // For customer-list attributes (attributeName used as fetch id), append fetch responses
+        // so later contains() checks can find those ids in catalogResponseBody.
+        StringBuilder combinedCatalogBody = new StringBuilder(catalogResponseBody);
+        for (AudienceRuleTableRow row : ruleRows) {
+            String attributeName = row.getAttributeName();
+            assertFalse(ObjectUtils.isEmpty(attributeName), "attributeName is required in rule DataTable");
+            if (attributeName.startsWith("CL_")) {
+                Response customerListAttrResponse =
+                        audienceService.fetchCustomerListAttribute(attributeName.split("\\.")[0], true);
+                String customerListAttrBody = customerListAttrResponse.asString();
+                Serenity.recordReportData()
+                        .withTitle("Customer list attribute fetch response for id=" + attributeName)
+                        .andContents(customerListAttrBody);
+                combinedCatalogBody.append('\n').append(customerListAttrBody);
+            }
+        }
+        catalogResponseBody = combinedCatalogBody.toString();
+        Serenity.recordReportData().withTitle("Combined attribute catalog + customer-list fetch response")
+                .andContents(catalogResponseBody);
+
         for (AudienceRuleTableRow row : ruleRows) {
             assertFalse(ObjectUtils.isEmpty(row.getAttributeName()),
                     "attributeName is required in rule DataTable");
-            if(!row.getAttributeName().contains("DERIVED_AUDIENCE")) {
+            if(!row.getAttributeName().contains("DERIVED_AUDIENCE") && !row.getAttributeName().startsWith("CL_")) {
                 assertTrue(catalogResponseBody.contains(row.getAttributeName()),
                         "Attribute not found in attribute catalog response: " + row.getAttributeName()
                                 + "\nResponse: " + catalogResponseBody);
@@ -323,26 +343,6 @@ public class CreateAndPublishAudience extends BaseAssertion {
         );
     }
 
-//    @Then("Audience save API should succeed and contain {string}")
-//    public void audienceSaveApiShouldSucceedAndContain(String expectedText) {
-//        assertNotNull(lastSaveResponse, "No audience save response available. Run save/publish step first.");
-//
-//        int statusCode = lastSaveResponse.getStatusCode();
-//        String responseBody = lastSaveResponse.asString();
-//        List<Integer> successCodes = List.of(200, 201, 202, 204);
-//
-//        assertTrue(successCodes.contains(statusCode),
-//                "Expected audience save to SUCCEED, but got failure."
-//                        + "\nStatus: " + statusCode
-//                        + "\nBody: " + responseBody);
-//        assertResponseContains(lastSaveResponse, expectedText);
-//
-//        Serenity.recordReportData().withTitle("Nested rule draft verification")
-//                .andContents("Save API succeeded."
-//                        + "\nHTTP status=" + statusCode
-//                        + "\nExpected text found=" + expectedText);
-//    }
-
     @Then("Audience save API should fail with errorCode {int} and errorMsg {string}")
     public void audienceSaveApiShouldFailWithErrorCodeAndErrorMsg(Integer expectedErrorCode, String expectedErrorMsg) {
         assertNotNull(lastSaveResponse, "No audience save response available. Run publish step first.");
@@ -481,12 +481,25 @@ public class CreateAndPublishAudience extends BaseAssertion {
 
             AttributeValue actualValue = actualSingle.getAttributeValue();
             assertNotNull(actualValue, "Rule[" + i + "] attributeValue is null");
-            assertEquals(actualValue.getType(), expectedRow.getValueType(),
+            String valueType = expectedRow.getValueType();
+            assertEquals(actualValue.getType(), valueType,
                     "Rule[" + i + "] attributeValue.type mismatch");
-            assertEquals(actualValue.getValue(), expectedRow.getValue(),
-                    "Rule[" + i + "] attributeValue.value mismatch");
-            assertEquals(actualValue.getMvelValue(), expectedRow.getMvelValue(),
-                    "Rule[" + i + "] attributeValue.mvelValue mismatch");
+            Object expectedTypedValue = PublishAudiencePayloadFactory.typedAttributeValue(
+                    valueType, expectedRow.getValue());
+            Object expectedTypedMvel = PublishAudiencePayloadFactory.typedAttributeValue(
+                    valueType, expectedRow.getMvelValue());
+            assertTrue(
+                    PublishAudiencePayloadFactory.attributeDataEquals(
+                            valueType, actualValue.getValue(), expectedTypedValue),
+                    "Rule[" + i + "] attributeValue.value mismatch"
+                            + "\nExpected : " + expectedTypedValue
+                            + "\nActual   : " + actualValue.getValue());
+            assertTrue(
+                    PublishAudiencePayloadFactory.attributeDataEquals(
+                            valueType, actualValue.getMvelValue(), expectedTypedMvel),
+                    "Rule[" + i + "] attributeValue.mvelValue mismatch"
+                            + "\nExpected : " + expectedTypedMvel
+                            + "\nActual   : " + actualValue.getMvelValue());
         }
 
         Serenity.recordReportData().withTitle("Fetch audience verification")
@@ -585,11 +598,21 @@ public class CreateAndPublishAudience extends BaseAssertion {
         AttributeValue expectedValue = expected.getAttributeValue();
         assertNotNull(actualValue, path + " attributeValue is null");
         assertNotNull(expectedValue, path + " expected attributeValue is null");
-        assertEquals(actualValue.getType(), expectedValue.getType(), path + " attributeValue.type mismatch");
-        assertEquals(actualValue.getValue(), expectedValue.getValue(), path + " attributeValue.value mismatch");
-        if (expectedValue.getMvelValue() != null && !expectedValue.getMvelValue().isBlank()) {
-            assertEquals(actualValue.getMvelValue(), expectedValue.getMvelValue(),
-                    path + " attributeValue.mvelValue mismatch");
+        String valueType = expectedValue.getType();
+        assertEquals(actualValue.getType(), valueType, path + " attributeValue.type mismatch");
+        assertTrue(
+                PublishAudiencePayloadFactory.attributeDataEquals(
+                        valueType, actualValue.getValue(), expectedValue.getValue()),
+                path + " attributeValue.value mismatch"
+                        + "\nExpected : " + expectedValue.getValue()
+                        + "\nActual   : " + actualValue.getValue());
+        if (expectedValue.getMvelValue() != null) {
+            assertTrue(
+                    PublishAudiencePayloadFactory.attributeDataEquals(
+                            valueType, actualValue.getMvelValue(), expectedValue.getMvelValue()),
+                    path + " attributeValue.mvelValue mismatch"
+                            + "\nExpected : " + expectedValue.getMvelValue()
+                            + "\nActual   : " + actualValue.getMvelValue());
         }
     }
 

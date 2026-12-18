@@ -11,6 +11,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class AttributeValue {
     private String type;
-    private String value;
-    private String mvelValue;
+    private Object value;
+    private Object mvelValue;
 }
